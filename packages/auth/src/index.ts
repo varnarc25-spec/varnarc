@@ -145,6 +145,8 @@ export const PERMISSIONS = {
   PREMIUM_VIEW: 'premium.view',
   PREMIUM_MANAGE: 'premium.manage',
   MENU_MANAGE: 'menu.manage',
+  MOBILE_APP_VIEW: 'mobile_app.view',
+  MOBILE_APP_MANAGE: 'mobile_app.manage',
   REPORTS_EXPORT: 'reports.export',
   HR_VIEW: 'hr.view',
   HR_CREATE: 'hr.create',

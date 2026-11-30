@@ -42,12 +42,301 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     ],
   },
   {
-    id: 'documents',
-    label: 'Documents',
-    items: [
-      { href: '/documents', label: 'Dashboard', permission: PERMISSIONS.DOCUMENT_VIEW },
-      { href: '/documents/templates', label: 'Templates', permission: PERMISSIONS.DOCUMENT_VIEW },
-      { href: '/documents/categories', label: 'Categories', permission: PERMISSIONS.DOCUMENT_VIEW },
+    id: 'apps',
+    label: 'Apps',
+    items: [{ href: '/apps', label: 'Mobile apps', permission: PERMISSIONS.MOBILE_APP_VIEW }],
+    sections: [
+      {
+        id: 'apps-documents',
+        label: 'Documents',
+        items: [
+          { href: '/documents', label: 'Dashboard', permission: PERMISSIONS.DOCUMENT_VIEW },
+          {
+            href: '/documents/templates',
+            label: 'Templates',
+            permission: PERMISSIONS.DOCUMENT_VIEW,
+          },
+          {
+            href: '/documents/categories',
+            label: 'Categories',
+            permission: PERMISSIONS.DOCUMENT_VIEW,
+          },
+        ],
+      },
+      {
+        id: 'apps-calculators',
+        label: 'Calculators',
+        items: [
+          {
+            href: '/calculators',
+            label: 'All calculators',
+            permission: PERMISSIONS.CALCULATOR_VIEW,
+          },
+          {
+            href: '/calculators/solar',
+            label: 'Solar data',
+            permission: PERMISSIONS.CALCULATOR_VIEW,
+          },
+          {
+            href: '/calculators/new',
+            label: 'New calculator',
+            permission: PERMISSIONS.CALCULATOR_CREATE,
+          },
+          {
+            href: '/calculators/categories',
+            label: 'Categories',
+            permission: PERMISSIONS.CALCULATOR_VIEW,
+          },
+          {
+            href: '/calculators/analytics',
+            label: 'Analytics',
+            permission: PERMISSIONS.CALCULATOR_VIEW,
+          },
+        ],
+      },
+      {
+        id: 'apps-finance',
+        label: 'Finance',
+        items: [
+          { href: '/finance', label: 'Overview', permission: PERMISSIONS.FINANCE_VIEW },
+          { href: '/finance/seo', label: 'Page SEO', permission: PERMISSIONS.FINANCE_EDIT },
+          {
+            href: '/finance/categories',
+            label: 'Categories',
+            permission: PERMISSIONS.FINANCE_VIEW,
+          },
+          { href: '/finance/banks', label: 'Banks', permission: PERMISSIONS.FINANCE_VIEW },
+          { href: '/finance/loans', label: 'Loans', permission: PERMISSIONS.FINANCE_VIEW },
+          {
+            href: '/finance/credit-cards',
+            label: 'Credit cards',
+            permission: PERMISSIONS.FINANCE_VIEW,
+          },
+          { href: '/finance/insurance', label: 'Insurance', permission: PERMISSIONS.FINANCE_VIEW },
+          {
+            href: '/finance/investments',
+            label: 'Investments',
+            permission: PERMISSIONS.FINANCE_VIEW,
+          },
+          { href: '/finance/rates', label: 'Interest rates', permission: PERMISSIONS.FINANCE_VIEW },
+          { href: '/finance/guides', label: 'Guides', permission: PERMISSIONS.FINANCE_VIEW },
+          {
+            href: '/finance/affiliates',
+            label: 'Affiliates',
+            permission: PERMISSIONS.FINANCE_VIEW,
+          },
+          {
+            href: '/finance/comparisons',
+            label: 'Comparisons',
+            permission: PERMISSIONS.FINANCE_VIEW,
+          },
+          { href: '/finance/faqs', label: 'FAQs', permission: PERMISSIONS.FINANCE_VIEW },
+          { href: '/finance/glossary', label: 'Glossary', permission: PERMISSIONS.FINANCE_VIEW },
+          { href: '/finance/feeds', label: 'Rate feeds', permission: PERMISSIONS.FINANCE_VIEW },
+        ],
+      },
+      {
+        id: 'apps-construction',
+        label: 'Construction',
+        items: [
+          { href: '/construction', label: 'Overview', permission: PERMISSIONS.CONSTRUCTION_VIEW },
+          {
+            href: '/construction/intelligence',
+            label: 'Intelligence',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/categories',
+            label: 'Categories',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/brands',
+            label: 'Brands',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/materials',
+            label: 'Materials',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/cost-templates',
+            label: 'Cost templates',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/projects',
+            label: 'Projects',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/comparisons',
+            label: 'Comparisons',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/checklists',
+            label: 'Checklists',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/suppliers',
+            label: 'Suppliers',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/reports',
+            label: 'Reports',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+          {
+            href: '/construction/seo-audit',
+            label: 'SEO Audit',
+            permission: PERMISSIONS.SEO_AUDIT,
+          },
+          {
+            href: '/construction/search-opportunities',
+            label: 'Search Opportunities',
+            permission: PERMISSIONS.SEARCH_ANALYTICS,
+          },
+          { href: '/construction/faqs', label: 'FAQs', permission: PERMISSIONS.CONSTRUCTION_VIEW },
+          {
+            href: '/construction/guides',
+            label: 'Guides',
+            permission: PERMISSIONS.CONSTRUCTION_VIEW,
+          },
+        ],
+      },
+      {
+        id: 'apps-automobile',
+        label: 'Automobile',
+        items: [
+          { href: '/automobile', label: 'Overview', permission: PERMISSIONS.AUTOMOBILE_VIEW },
+          {
+            href: '/automobile/manufacturers',
+            label: 'Manufacturers',
+            permission: PERMISSIONS.AUTOMOBILE_VIEW,
+          },
+          {
+            href: '/automobile/vehicles',
+            label: 'Vehicles',
+            permission: PERMISSIONS.AUTOMOBILE_VIEW,
+          },
+          { href: '/automobile/colors', label: 'Colors', permission: PERMISSIONS.AUTOMOBILE_VIEW },
+          {
+            href: '/automobile/comparisons',
+            label: 'Comparisons',
+            permission: PERMISSIONS.AUTOMOBILE_VIEW,
+          },
+          {
+            href: '/automobile/import',
+            label: 'CSV import',
+            permission: PERMISSIONS.AUTOMOBILE_CREATE,
+          },
+          {
+            href: '/automobile/reports',
+            label: 'Reports',
+            permission: PERMISSIONS.AUTOMOBILE_VIEW,
+          },
+          {
+            href: '/automobile/maintenance',
+            label: 'Maintenance',
+            permission: PERMISSIONS.AUTOMOBILE_VIEW,
+          },
+          {
+            href: '/automobile/dealers',
+            label: 'Dealers',
+            permission: PERMISSIONS.AUTOMOBILE_VIEW,
+          },
+          { href: '/automobile/faqs', label: 'FAQs', permission: PERMISSIONS.AUTOMOBILE_VIEW },
+          { href: '/automobile/guides', label: 'Guides', permission: PERMISSIONS.AUTOMOBILE_VIEW },
+        ],
+      },
+      {
+        id: 'apps-reviews',
+        label: 'Reviews',
+        items: [
+          { href: '/reviews', label: 'Overview', permission: PERMISSIONS.REVIEW_VIEW },
+          { href: '/reviews/list', label: 'Editor', permission: PERMISSIONS.REVIEW_VIEW },
+          {
+            href: '/reviews/moderation',
+            label: 'Moderation',
+            permission: PERMISSIONS.REVIEW_MODERATE,
+          },
+          { href: '/reviews/analytics', label: 'Analytics', permission: PERMISSIONS.REVIEW_VIEW },
+        ],
+      },
+      {
+        id: 'apps-comparisons',
+        label: 'Comparisons',
+        items: [
+          { href: '/comparisons', label: 'Overview', permission: PERMISSIONS.COMPARISON_VIEW },
+          { href: '/comparisons/list', label: 'Editor', permission: PERMISSIONS.COMPARISON_VIEW },
+          {
+            href: '/comparisons/templates',
+            label: 'Templates',
+            permission: PERMISSIONS.COMPARISON_VIEW,
+          },
+          {
+            href: '/comparisons/analytics',
+            label: 'Analytics',
+            permission: PERMISSIONS.COMPARISON_VIEW,
+          },
+        ],
+      },
+      {
+        id: 'apps-directory',
+        label: 'Directory',
+        items: [
+          { href: '/directory', label: 'Overview', permission: PERMISSIONS.DIRECTORY_VIEW },
+          {
+            href: '/directory/listings',
+            label: 'Listings',
+            permission: PERMISSIONS.DIRECTORY_VIEW,
+          },
+          {
+            href: '/directory/verification',
+            label: 'Verification',
+            permission: PERMISSIONS.DIRECTORY_VERIFY,
+          },
+          {
+            href: '/directory/categories',
+            label: 'Categories',
+            permission: PERMISSIONS.DIRECTORY_VIEW,
+          },
+          { href: '/directory/leads', label: 'Leads', permission: PERMISSIONS.DIRECTORY_VIEW },
+          {
+            href: '/directory/analytics',
+            label: 'Analytics',
+            permission: PERMISSIONS.DIRECTORY_VIEW,
+          },
+        ],
+      },
+      {
+        id: 'apps-ai-tools',
+        label: 'AI Tools',
+        items: [
+          { href: '/ai-tools', label: 'Overview', permission: PERMISSIONS.AI_TOOLS_VIEW },
+          { href: '/ai-tools/tools', label: 'Catalog', permission: PERMISSIONS.AI_TOOLS_VIEW },
+          {
+            href: '/ai-tools/categories',
+            label: 'Categories',
+            permission: PERMISSIONS.AI_TOOLS_VIEW,
+          },
+          { href: '/ai-tools/features', label: 'Features', permission: PERMISSIONS.AI_TOOLS_VIEW },
+          {
+            href: '/ai-tools/bookmarks',
+            label: 'Bookmarks',
+            permission: PERMISSIONS.AI_TOOLS_VIEW,
+          },
+          {
+            href: '/ai-tools/analytics',
+            label: 'Analytics',
+            permission: PERMISSIONS.AI_TOOLS_VIEW,
+          },
+        ],
+      },
     ],
   },
   {
@@ -170,208 +459,6 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     ],
   },
   {
-    id: 'calculators',
-    label: 'Calculators',
-    items: [
-      { href: '/calculators', label: 'All calculators', permission: PERMISSIONS.CALCULATOR_VIEW },
-      { href: '/calculators/solar', label: 'Solar data', permission: PERMISSIONS.CALCULATOR_VIEW },
-      {
-        href: '/calculators/new',
-        label: 'New calculator',
-        permission: PERMISSIONS.CALCULATOR_CREATE,
-      },
-      {
-        href: '/calculators/categories',
-        label: 'Categories',
-        permission: PERMISSIONS.CALCULATOR_VIEW,
-      },
-      {
-        href: '/calculators/analytics',
-        label: 'Analytics',
-        permission: PERMISSIONS.CALCULATOR_VIEW,
-      },
-    ],
-  },
-  {
-    id: 'finance',
-    label: 'Finance',
-    items: [
-      { href: '/finance', label: 'Overview', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/seo', label: 'Page SEO', permission: PERMISSIONS.FINANCE_EDIT },
-      { href: '/finance/categories', label: 'Categories', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/banks', label: 'Banks', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/loans', label: 'Loans', permission: PERMISSIONS.FINANCE_VIEW },
-      {
-        href: '/finance/credit-cards',
-        label: 'Credit cards',
-        permission: PERMISSIONS.FINANCE_VIEW,
-      },
-      { href: '/finance/insurance', label: 'Insurance', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/investments', label: 'Investments', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/rates', label: 'Interest rates', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/guides', label: 'Guides', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/affiliates', label: 'Affiliates', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/comparisons', label: 'Comparisons', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/faqs', label: 'FAQs', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/glossary', label: 'Glossary', permission: PERMISSIONS.FINANCE_VIEW },
-      { href: '/finance/feeds', label: 'Rate feeds', permission: PERMISSIONS.FINANCE_VIEW },
-    ],
-  },
-  {
-    id: 'construction',
-    label: 'Construction',
-    items: [
-      { href: '/construction', label: 'Overview', permission: PERMISSIONS.CONSTRUCTION_VIEW },
-      {
-        href: '/construction/intelligence',
-        label: 'Intelligence',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/categories',
-        label: 'Categories',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/brands',
-        label: 'Brands',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/materials',
-        label: 'Materials',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/cost-templates',
-        label: 'Cost templates',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/projects',
-        label: 'Projects',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/comparisons',
-        label: 'Comparisons',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/checklists',
-        label: 'Checklists',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/suppliers',
-        label: 'Suppliers',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/reports',
-        label: 'Reports',
-        permission: PERMISSIONS.CONSTRUCTION_VIEW,
-      },
-      {
-        href: '/construction/seo-audit',
-        label: 'SEO Audit',
-        permission: PERMISSIONS.SEO_AUDIT,
-      },
-      {
-        href: '/construction/search-opportunities',
-        label: 'Search Opportunities',
-        permission: PERMISSIONS.SEARCH_ANALYTICS,
-      },
-      { href: '/construction/faqs', label: 'FAQs', permission: PERMISSIONS.CONSTRUCTION_VIEW },
-      { href: '/construction/guides', label: 'Guides', permission: PERMISSIONS.CONSTRUCTION_VIEW },
-    ],
-  },
-  {
-    id: 'automobile',
-    label: 'Automobile',
-    items: [
-      { href: '/automobile', label: 'Overview', permission: PERMISSIONS.AUTOMOBILE_VIEW },
-      {
-        href: '/automobile/manufacturers',
-        label: 'Manufacturers',
-        permission: PERMISSIONS.AUTOMOBILE_VIEW,
-      },
-      { href: '/automobile/vehicles', label: 'Vehicles', permission: PERMISSIONS.AUTOMOBILE_VIEW },
-      { href: '/automobile/colors', label: 'Colors', permission: PERMISSIONS.AUTOMOBILE_VIEW },
-      {
-        href: '/automobile/comparisons',
-        label: 'Comparisons',
-        permission: PERMISSIONS.AUTOMOBILE_VIEW,
-      },
-      {
-        href: '/automobile/import',
-        label: 'CSV import',
-        permission: PERMISSIONS.AUTOMOBILE_CREATE,
-      },
-      {
-        href: '/automobile/reports',
-        label: 'Reports',
-        permission: PERMISSIONS.AUTOMOBILE_VIEW,
-      },
-      {
-        href: '/automobile/maintenance',
-        label: 'Maintenance',
-        permission: PERMISSIONS.AUTOMOBILE_VIEW,
-      },
-      { href: '/automobile/dealers', label: 'Dealers', permission: PERMISSIONS.AUTOMOBILE_VIEW },
-      { href: '/automobile/faqs', label: 'FAQs', permission: PERMISSIONS.AUTOMOBILE_VIEW },
-      { href: '/automobile/guides', label: 'Guides', permission: PERMISSIONS.AUTOMOBILE_VIEW },
-    ],
-  },
-  {
-    id: 'reviews',
-    label: 'Reviews',
-    items: [
-      { href: '/reviews', label: 'Overview', permission: PERMISSIONS.REVIEW_VIEW },
-      { href: '/reviews/list', label: 'Editor', permission: PERMISSIONS.REVIEW_VIEW },
-      { href: '/reviews/moderation', label: 'Moderation', permission: PERMISSIONS.REVIEW_MODERATE },
-      { href: '/reviews/analytics', label: 'Analytics', permission: PERMISSIONS.REVIEW_VIEW },
-    ],
-  },
-  {
-    id: 'comparisons',
-    label: 'Comparisons',
-    items: [
-      { href: '/comparisons', label: 'Overview', permission: PERMISSIONS.COMPARISON_VIEW },
-      { href: '/comparisons/list', label: 'Editor', permission: PERMISSIONS.COMPARISON_VIEW },
-      {
-        href: '/comparisons/templates',
-        label: 'Templates',
-        permission: PERMISSIONS.COMPARISON_VIEW,
-      },
-      {
-        href: '/comparisons/analytics',
-        label: 'Analytics',
-        permission: PERMISSIONS.COMPARISON_VIEW,
-      },
-    ],
-  },
-  {
-    id: 'directory',
-    label: 'Directory',
-    items: [
-      { href: '/directory', label: 'Overview', permission: PERMISSIONS.DIRECTORY_VIEW },
-      { href: '/directory/listings', label: 'Listings', permission: PERMISSIONS.DIRECTORY_VIEW },
-      {
-        href: '/directory/verification',
-        label: 'Verification',
-        permission: PERMISSIONS.DIRECTORY_VERIFY,
-      },
-      {
-        href: '/directory/categories',
-        label: 'Categories',
-        permission: PERMISSIONS.DIRECTORY_VIEW,
-      },
-      { href: '/directory/leads', label: 'Leads', permission: PERMISSIONS.DIRECTORY_VIEW },
-      { href: '/directory/analytics', label: 'Analytics', permission: PERMISSIONS.DIRECTORY_VIEW },
-    ],
-  },
-  {
     id: 'ai-ops',
     label: 'AI Operations',
     items: [
@@ -382,18 +469,6 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { href: '/ai-ops/jobs', label: 'Jobs', permission: PERMISSIONS.AI_OPS_VIEW },
       { href: '/ai-ops/summarizer', label: 'Summarizer', permission: PERMISSIONS.AI_OPS_VIEW },
       { href: '/ai-ops/test', label: 'Test console', permission: PERMISSIONS.AI_OPS_MANAGE },
-    ],
-  },
-  {
-    id: 'ai-tools',
-    label: 'AI Tools',
-    items: [
-      { href: '/ai-tools', label: 'Overview', permission: PERMISSIONS.AI_TOOLS_VIEW },
-      { href: '/ai-tools/tools', label: 'Catalog', permission: PERMISSIONS.AI_TOOLS_VIEW },
-      { href: '/ai-tools/categories', label: 'Categories', permission: PERMISSIONS.AI_TOOLS_VIEW },
-      { href: '/ai-tools/features', label: 'Features', permission: PERMISSIONS.AI_TOOLS_VIEW },
-      { href: '/ai-tools/bookmarks', label: 'Bookmarks', permission: PERMISSIONS.AI_TOOLS_VIEW },
-      { href: '/ai-tools/analytics', label: 'Analytics', permission: PERMISSIONS.AI_TOOLS_VIEW },
     ],
   },
   {

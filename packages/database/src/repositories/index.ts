@@ -15,6 +15,7 @@ import {
   TagRepository,
   CommentRepository,
 } from './cms/cms.repository';
+import { MobileAppRepository } from './mobile-apps/mobile-app.repository';
 import {
   MediaAssetRepository,
   MediaFolderRepository,
@@ -212,6 +213,7 @@ export function createRepositories(db: PrismaClient) {
     categories: new CategoryRepository(db),
     pages: new PageRepository(db),
     menus: new MenuRepository(db),
+    mobileApps: new MobileAppRepository(db),
     tags: new TagRepository(db),
     comments: new CommentRepository(db),
     seo: new SeoMetadataRepository(db),

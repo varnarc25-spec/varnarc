@@ -212,6 +212,8 @@ async function main() {
       module: 'premium',
     },
     [PERMISSIONS.MENU_MANAGE]: { name: 'Manage menus', module: 'menus' },
+    [PERMISSIONS.MOBILE_APP_VIEW]: { name: 'View mobile apps', module: 'mobile-apps' },
+    [PERMISSIONS.MOBILE_APP_MANAGE]: { name: 'Manage mobile apps', module: 'mobile-apps' },
     [PERMISSIONS.REPORTS_EXPORT]: { name: 'Export reports', module: 'reports' },
   };
 

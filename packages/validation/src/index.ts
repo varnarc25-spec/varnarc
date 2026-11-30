@@ -4,6 +4,7 @@ export * from './common';
 export * from './article-html';
 export * from './auth';
 export * from './cms';
+export * from './mobile-apps';
 export * from './media';
 export * from './ads';
 export * from './calculators';

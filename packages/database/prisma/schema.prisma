@@ -749,6 +749,32 @@ model MenuItem {
   @@index([menuId, sortOrder])
   @@map("menu_items")
 }
+
+enum MobilePlatform {
+  ANDROID
+  IOS
+}
+
+model MobileApp {
+  id          String         @id @default(uuid()) @db.Uuid
+  name        String
+  slug        String         @unique
+  platform    MobilePlatform
+  packageName String         @map("package_name")
+  storeUrl    String?        @map("store_url")
+  iconUrl     String?        @map("icon_url")
+  description String?
+  isPublished Boolean        @default(false) @map("is_published")
+  sortOrder   Int            @default(0) @map("sort_order")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+  deletedAt   DateTime?      @map("deleted_at")
+  createdBy   String?        @map("created_by") @db.Uuid
+  updatedBy   String?        @map("updated_by") @db.Uuid
+
+  @@index([platform])
+  @@map("mobile_apps")
+}
 model MediaFolder {
   id        String        @id @default(uuid()) @db.Uuid
   parentId  String?       @map("parent_id") @db.Uuid
