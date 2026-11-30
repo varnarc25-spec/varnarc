@@ -22,7 +22,7 @@ export const jsonValueSchema: z.ZodType<unknown> = z.lazy(() =>
 /** Offset pagination (admin tables, reporting). */
 export const paginationQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+  pageSize: z.coerce.number().int().min(1).max(500).default(20),
   sort: z.string().optional(),
   order: z.enum(['asc', 'desc']).default('desc'),
   search: z.string().optional(),
