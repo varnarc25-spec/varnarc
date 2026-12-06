@@ -26,6 +26,17 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     items: [{ href: '/', label: 'Dashboard', permission: null }],
   },
   {
+    id: 'elections',
+    label: 'Elections',
+    items: [
+      {
+        href: '/elections/affidavits',
+        label: 'Candidate affidavits',
+        permission: PERMISSIONS.PAGE_VIEW,
+      },
+    ],
+  },
+  {
     id: 'content',
     label: 'Content',
     items: [

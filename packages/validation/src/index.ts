@@ -1,6 +1,7 @@
 export { z } from 'zod';
 
 export * from './common';
+export * from './eci-affidavits';
 export * from './article-html';
 export * from './auth';
 export * from './cms';

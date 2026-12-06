@@ -10,6 +10,7 @@ import { UsersModule } from './users/users.module';
 import { RolesModule } from './roles/roles.module';
 import { PermissionsModule } from './permissions/permissions.module';
 import { CmsModule } from './modules/cms/cms.module';
+import { EciAffidavitsModule } from './modules/eci-affidavits/eci-affidavits.module';
 import { MediaModule } from './modules/media/media.module';
 import { AdvertisementsModule } from './modules/advertisements/advertisements.module';
 import { CalculatorModule } from './modules/calculator/calculator.module';
@@ -74,6 +75,7 @@ const rateLimit = Number(process.env.RATE_LIMIT_PER_MINUTE ?? SECURITY_RATE_LIMI
     RolesModule,
     PermissionsModule,
     CmsModule,
+    EciAffidavitsModule,
     MediaModule,
     AdvertisementsModule,
     CalculatorModule,

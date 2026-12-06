@@ -200,6 +200,8 @@ export * from './api/api.repository';
 export * from './newsletter/newsletter.repository';
 export * from './security/security.repository';
 export * from './documents/document.repository';
+export * from './eci/eci-affidavit.repository';
+import { EciAffidavitRepository } from './eci/eci-affidavit.repository';
 
 /** Convenience factory that wires every domain repository to one Prisma client. */
 export function createRepositories(db: PrismaClient) {
@@ -330,6 +332,7 @@ export function createRepositories(db: PrismaClient) {
     newsletterTemplates: new NewsletterTemplateRepository(db),
     newsletterCampaigns: new NewsletterCampaignRepository(db),
     documents: new DocumentRepository(db),
+    eciAffidavits: new EciAffidavitRepository(db),
   };
 }
 
