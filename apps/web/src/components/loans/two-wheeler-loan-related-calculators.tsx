@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Calculator } from 'lucide-react';
 import type { ContextualLink } from '@/lib/loan-contextual-links';
 import { TW_RELATED_SECONDARY } from '@/lib/two-wheeler-loan-page';

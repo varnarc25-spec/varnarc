@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { ContentLayout } from '@/components/layout/content-layout';
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description:
       'Project overview with estimate, materials, BOQ, timeline, budget, quotes, documents and suppliers.',
     robots: { index: false, follow: false },
-    alternates: { canonical: `/construction/project/${id}` },
+    alternates: { canonical: `/web/construction/project/${id}` },
   };
 }
 

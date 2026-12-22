@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Spinner } from '@/components/shared/spinner';
 import { ErrorState } from '@/components/shared/error-state';
 import { ArticleCard } from '@/components/business/article-card';
@@ -30,7 +30,9 @@ export function ArticlesQueryGrid({ limit = 6 }: { limit?: number }) {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-xs font-medium text-slate-500">{isFetching ? 'Refreshing…' : 'Live from API'}</p>
+        <p className="text-xs font-medium text-slate-500">
+          {isFetching ? 'Refreshing…' : 'Live from API'}
+        </p>
         <Link href="/articles" className="text-sm font-semibold text-[#f97316] hover:underline">
           View all
         </Link>

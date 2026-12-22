@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { FinanceProductCard } from '@/components/finance/finance-product-card';
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: data.description || `Browse ${data.name} financial products and guides.`,
     });
   } catch {
-    return { title: 'Category', alternates: { canonical: `/finance/categories/${slug}` } };
+    return { title: 'Category', alternates: { canonical: `/web/finance/categories/${slug}` } };
   }
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { AutomobileSeo } from '@/components/automobile/automobile-seo';
@@ -22,7 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       entityId: data.id,
     });
   } catch {
-    return { title: 'Comparison', alternates: { canonical: `/automobile/comparisons/${slug}` } };
+    return {
+      title: 'Comparison',
+      alternates: { canonical: `/web/automobile/comparisons/${slug}` },
+    };
   }
 }
 

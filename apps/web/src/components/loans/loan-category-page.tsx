@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Suspense } from 'react';
 import { TwoWheelerLoanPage } from '@/components/loans/two-wheeler-loan-page';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { DirectoryListingCard } from '@/components/directory/directory-listing-card';
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: `Browse ${title} on Varnarc Directory.`,
-    alternates: { canonical: `/directory/${slug}/${city}` },
+    alternates: { canonical: `/web/directory/${slug}/${city}` },
   };
 }
 
@@ -28,9 +28,14 @@ export default async function DirectoryCategoryCityPage({ params }: Props) {
 
   const { data: listings } = await apiPublicFetch<
     Array<{ id: string; name: string; slug: string; description?: string | null }>
-  >(`/directory/search?category=${encodeURIComponent(slug)}&city=${encodeURIComponent(cityLabel)}&limit=48`, {
-    next: { revalidate: 60 },
-  }).catch(() => ({ data: [] as Array<{ id: string; name: string; slug: string; description?: string | null }> }));
+  >(
+    `/directory/search?category=${encodeURIComponent(slug)}&city=${encodeURIComponent(cityLabel)}&limit=48`,
+    {
+      next: { revalidate: 60 },
+    },
+  ).catch(() => ({
+    data: [] as Array<{ id: string; name: string; slug: string; description?: string | null }>,
+  }));
 
   const items = Array.isArray(listings) ? listings : [];
 
@@ -48,7 +53,12 @@ export default async function DirectoryCategoryCityPage({ params }: Props) {
       {items.length ? (
         <div className="grid gap-6 md:grid-cols-3">
           {items.map((b) => (
-            <DirectoryListingCard key={b.id} name={b.name} slug={b.slug} description={b.description} />
+            <DirectoryListingCard
+              key={b.id}
+              name={b.name}
+              slug={b.slug}
+              description={b.description}
+            />
           ))}
         </div>
       ) : (
@@ -56,7 +66,10 @@ export default async function DirectoryCategoryCityPage({ params }: Props) {
           title="No listings in this city"
           message={`No results for ${cityLabel}. Browse the full category instead.`}
           action={
-            <Link href={`/directory/${slug}`} className="text-[var(--varnarc-brand)] hover:underline">
+            <Link
+              href={`/directory/${slug}`}
+              className="text-[var(--varnarc-brand)] hover:underline"
+            >
               Browse all {slug.replace(/-/g, ' ')}
             </Link>
           }

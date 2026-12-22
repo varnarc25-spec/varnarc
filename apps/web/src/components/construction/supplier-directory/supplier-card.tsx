@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { SupplierCard } from '@/lib/construction/supplier-directory/api';
 import { cn } from '@/components/construction/styles';
 

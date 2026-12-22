@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import {
   CONSTRUCTION_NEWS_IMPACT_METHODOLOGY,
   CONSTRUCTION_NEWS_IMPACT_QUALIFICATION,

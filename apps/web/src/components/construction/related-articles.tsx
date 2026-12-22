@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { fetchArticlesByTagSlug } from '@/services/content';
 
 export async function RelatedArticles({ limit = 6 }: { limit?: number }) {
@@ -8,7 +8,9 @@ export async function RelatedArticles({ limit = 6 }: { limit?: number }) {
 
   return (
     <section className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-5">
-      <h2 className="text-sm font-extrabold uppercase tracking-wide text-[#0b1f3a]">Related articles</h2>
+      <h2 className="text-sm font-extrabold uppercase tracking-wide text-[#0b1f3a]">
+        Related articles
+      </h2>
       <ul className="mt-4 space-y-3">
         {articles.map((article) => (
           <li key={article.id}>

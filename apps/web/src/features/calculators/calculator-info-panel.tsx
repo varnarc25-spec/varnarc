@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { RelatedArticle } from '@/features/calculators/calculator-related-articles';
 
 const CALCULATOR_TIPS: Record<string, string[]> = {

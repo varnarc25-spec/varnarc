@@ -397,7 +397,7 @@ describe('buildConstructionPageMetadata', () => {
       absolute: 'Home Construction Calculators, Cost Estimator & BOQ Tools | Varnarc',
     });
     expect(meta.description).toBe(CONSTRUCTION_PAGE_DEFAULTS.hub.description);
-    expect(meta.alternates?.canonical).toBe('/construction');
+    expect(meta.alternates?.canonical).toBe('/web/construction');
     expect(meta.robots).toEqual({ index: true, follow: true });
     expect(meta.openGraph?.title).toBe(CONSTRUCTION_PAGE_DEFAULTS.hub.title);
     expect(meta.twitter?.title).toBe(CONSTRUCTION_PAGE_DEFAULTS.hub.title);
@@ -407,7 +407,7 @@ describe('buildConstructionPageMetadata', () => {
     const meta = await buildConstructionPageMetadata('hub', {
       searchParams: { intent: 'build_home' },
     });
-    expect(meta.alternates?.canonical).toBe('/construction');
+    expect(meta.alternates?.canonical).toBe('/web/construction');
     expect(meta.robots).toEqual({ index: false, follow: true });
   });
 
@@ -420,7 +420,7 @@ describe('buildConstructionPageMetadata', () => {
     const meta = await buildConstructionPageMetadata('materials', {
       searchParams: { categoryId: 'x', q: 'cement' },
     });
-    expect(meta.alternates?.canonical).toBe('/construction/materials');
+    expect(meta.alternates?.canonical).toBe('/web/construction/materials');
     expect(meta.robots).toEqual({ index: false, follow: true });
   });
 });

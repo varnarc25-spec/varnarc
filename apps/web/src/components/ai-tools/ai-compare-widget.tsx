@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useMemo, useState } from 'react';
 import { Button } from '@varnarc/ui';
 import { formatPricingModel, type AiToolDetail } from './types';
@@ -11,7 +11,11 @@ const inputClass =
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
 
 const COMPARE_ROWS: Array<{ key: string; label: string; value: (t: AiToolDetail) => string }> = [
-  { key: 'pricing', label: 'Pricing model', value: (t) => formatPricingModel(t.pricingModel) || '—' },
+  {
+    key: 'pricing',
+    label: 'Pricing model',
+    value: (t) => formatPricingModel(t.pricingModel) || '—',
+  },
   { key: 'monthly', label: 'Monthly price', value: (t) => t.monthlyPrice || '—' },
   { key: 'annual', label: 'Annual price', value: (t) => t.annualPrice || '—' },
   { key: 'freePlan', label: 'Free plan', value: (t) => (t.freePlan ? 'Yes' : 'No') },
@@ -64,7 +68,9 @@ export function AiCompareWidget({
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${apiUrl}/ai-tools/compare?slugs=${encodeURIComponent(slugs.join(','))}`);
+      const res = await fetch(
+        `${apiUrl}/ai-tools/compare?slugs=${encodeURIComponent(slugs.join(','))}`,
+      );
       const json = (await res.json().catch(() => ({}))) as {
         success?: boolean;
         data?: { tools?: AiToolDetail[] };
@@ -109,7 +115,10 @@ export function AiCompareWidget({
             {loading ? 'Comparing…' : 'Compare'}
           </Button>
           {compareHref ? (
-            <Link href={compareHref} className="text-sm text-[var(--varnarc-brand)] hover:underline">
+            <Link
+              href={compareHref}
+              className="text-sm text-[var(--varnarc-brand)] hover:underline"
+            >
               Open compare page
             </Link>
           ) : null}
@@ -133,7 +142,10 @@ export function AiCompareWidget({
                 <th className="px-3 py-2 font-medium">Attribute</th>
                 {tools.map((t) => (
                   <th key={t.id} className="px-3 py-2 font-medium">
-                    <Link href={`/ai-tools/${t.slug}`} className="text-[var(--varnarc-brand)] hover:underline">
+                    <Link
+                      href={`/ai-tools/${t.slug}`}
+                      className="text-[var(--varnarc-brand)] hover:underline"
+                    >
                       {t.name}
                     </Link>
                   </th>
@@ -143,7 +155,9 @@ export function AiCompareWidget({
             <tbody>
               {COMPARE_ROWS.map((row) => (
                 <tr key={row.key} className="border-t border-[var(--varnarc-border)]">
-                  <td className="px-3 py-2 font-medium text-[var(--varnarc-subtle)]">{row.label}</td>
+                  <td className="px-3 py-2 font-medium text-[var(--varnarc-subtle)]">
+                    {row.label}
+                  </td>
                   {tools.map((t) => (
                     <td key={`${t.id}-${row.key}`} className="px-3 py-2 align-top">
                       {row.value(t)}

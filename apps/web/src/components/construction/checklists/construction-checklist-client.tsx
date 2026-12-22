@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CONSTRUCTION_CHECKLIST_PROFESSIONAL_REVIEW_NOTE,

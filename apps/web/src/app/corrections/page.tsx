@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 
 export const metadata: Metadata = {
   title: 'Corrections Policy',
   description:
     'How Varnarc handles errors, corrections, and content updates to maintain accuracy across all published content.',
-  alternates: { canonical: '/corrections' },
+  alternates: { canonical: '/web/corrections' },
 };
 
 export default function CorrectionsPage() {

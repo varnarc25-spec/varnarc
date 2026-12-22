@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title: { absolute: DEFAULT_SEO_TITLE },
   description: DEFAULT_SEO_DESCRIPTION,
   alternates: {
-    canonical: '/',
+    canonical: '/web',
   },
   openGraph: {
     title: DEFAULT_SEO_TITLE,

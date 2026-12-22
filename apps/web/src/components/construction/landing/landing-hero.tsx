@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useEffect, useRef, useState } from 'react';
 import { AskConstructionSearch } from '@/components/construction/ask/ask-construction-search';
 import { cn, cx } from '@/components/construction/styles';

@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import type { SaveConstructionCalculationInput } from '@varnarc/validation';
 import { SAVED_CONSTRUCTION_CALC_PENDING_KEY } from '@varnarc/validation';
+import { toWebPath } from '@/lib/web-path';
 
 export type ConstructionSavePayload = SaveConstructionCalculationInput;
 
@@ -95,6 +96,7 @@ export async function flushPendingConstructionSave(): Promise<{
 }
 
 export function loginUrlForSave(returnPath: string) {
-  const returnTo = returnPath.startsWith('/') ? returnPath : `/${returnPath}`;
+  const raw = returnPath.startsWith('/') ? returnPath : `/${returnPath}`;
+  const returnTo = toWebPath(raw);
   return `/auth/login?returnTo=${encodeURIComponent(returnTo)}`;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { CompareCard, CompareCategoryKey } from '@/lib/compare-hub';
 import { COMPARE_CATEGORY_META } from '@/lib/compare-hub';
 import { trackAnalyticsEvent } from '@/lib/analytics-client';

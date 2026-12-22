@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Button, Input, Label } from '@varnarc/ui';
 import {
   scoreAutomobileRecommendation,

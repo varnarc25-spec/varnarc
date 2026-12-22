@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { PriceLandingPayload } from '@/lib/construction/prices-hub/api';
 import { PriceHistoryPanel } from '@/components/construction/prices-hub/price-history-panel';
 import { PricePositionEmbed } from '@/components/construction/price-position/price-position-embed';

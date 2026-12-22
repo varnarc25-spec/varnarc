@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Clock } from 'lucide-react';
 import { useState } from 'react';
 import { hubCategoryLabel } from '@/lib/hub-category-label';

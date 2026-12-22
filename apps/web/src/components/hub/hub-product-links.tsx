@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { HUB_ICON_ACCENTS } from '@/lib/module-hub-configs';
 import { HubIcon } from '@/components/hub/hub-icons';
 

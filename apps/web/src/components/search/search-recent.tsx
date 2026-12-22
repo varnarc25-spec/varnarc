@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useEffect, useState } from 'react';
 
 type RecentRow = { query: string; createdAt?: string };

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { PageShell } from '@/components/layout/page-shell';
 import { AutomobileSeo } from '@/components/automobile/automobile-seo';
 import {
@@ -138,7 +138,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       forceNoIndex: weakIndia,
     });
   } catch {
-    return { title: 'Vehicle', alternates: { canonical: `/automobile/vehicles/${slug}` } };
+    return { title: 'Vehicle', alternates: { canonical: `/web/automobile/vehicles/${slug}` } };
   }
 }
 

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ADVANCED_CONSTRUCTION_CALCULATORS } from '@varnarc/validation';
 import { ConstructionSection } from '@/components/construction/construction-section';
 import { cn, cx } from '@/components/construction/styles';

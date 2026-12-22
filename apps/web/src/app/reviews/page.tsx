@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { AdBanner } from '@/components/business/ad-banner';
 import { ReviewsFeed } from '@/components/reviews/reviews-feed';
 import { ReviewsSearch } from '@/components/reviews/reviews-search';
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Product & Service Reviews | Varnarc' },
   description:
     'Explore Varnarc product and service reviews with clear evaluation criteria, transparent editorial ratings and practical research.',
-  alternates: { canonical: '/reviews' },
+  alternates: { canonical: '/web/reviews' },
 };
 
 export const revalidate = 60;

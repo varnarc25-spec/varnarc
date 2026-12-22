@@ -64,3 +64,11 @@ export function illustrationTypeForCalculatorSlug(slug: string): CalculatorIllus
 export function calculatorIllustrationSrc(slug: string): string | null {
   return CUSTOM_CALCULATOR_ILLUSTRATIONS[slug] ?? null;
 }
+
+/** Admin illustration width is a percentage of the hero row (10–100). Values above 100 are older pixel settings. */
+export function illustrationWidthPercent(value: unknown, fallback = 40): number {
+  const parsed = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(parsed)) return fallback;
+  const percent = parsed > 100 ? (parsed / 1200) * 100 : parsed;
+  return Math.min(100, Math.max(10, Math.round(percent)));
+}

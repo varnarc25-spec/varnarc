@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { JsonLd, breadcrumbJsonLd } from '@/components/seo/json-ld';
 import { ContactExperience } from '@/features/contact/contact-experience';
 import { ContactHelpLinks } from '@/features/contact/contact-help-links';
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Contact Varnarc | Support, Corrections & Partnerships' },
   description:
     'Contact Varnarc for general enquiries, content corrections, business partnerships, advertising or support. Choose the right contact option for your enquiry.',
-  alternates: { canonical: '/contact' },
+  alternates: { canonical: '/web/contact' },
   robots: { index: true, follow: true },
 };
 

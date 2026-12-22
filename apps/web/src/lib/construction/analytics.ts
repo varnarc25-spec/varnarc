@@ -159,7 +159,12 @@ export function isConstructionCalculatorSlug(slug: string | null | undefined): b
 }
 
 export function isConstructionAnalyticsPath(pathname: string): boolean {
-  const p = pathname.replace(/\/$/, '') || '/';
+  const stripped = pathname.startsWith('/web/')
+    ? pathname.slice(4)
+    : pathname === '/web'
+      ? '/'
+      : pathname;
+  const p = stripped.replace(/\/$/, '') || '/';
   if (p === '/construction' || p.startsWith('/construction/')) return true;
   if (p.startsWith('/calculators/')) {
     const slug = p.slice('/calculators/'.length).split('/')[0];
@@ -169,7 +174,12 @@ export function isConstructionAnalyticsPath(pathname: string): boolean {
 }
 
 export function resolveConstructionPageKey(pathname: string): string {
-  const p = pathname.replace(/\/$/, '') || '/';
+  const stripped = pathname.startsWith('/web/')
+    ? pathname.slice(4)
+    : pathname === '/web'
+      ? '/'
+      : pathname;
+  const p = stripped.replace(/\/$/, '') || '/';
   if (p === '/construction') return 'hub';
   if (p.startsWith('/calculators/')) {
     return `calculator:${p.slice('/calculators/'.length).split('/')[0] ?? 'unknown'}`;

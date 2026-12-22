@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Landmark } from 'lucide-react';
 
 export type HubFeaturedItem = {

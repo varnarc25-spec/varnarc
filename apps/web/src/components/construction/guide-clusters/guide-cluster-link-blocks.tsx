@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { ConstructionGuideClusterLanding } from '@varnarc/validation';
 import { ConstructionRelatedLinks } from '@/components/construction/construction-related-links';
 import { cn, cx } from '@/components/construction/styles';

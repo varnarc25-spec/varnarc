@@ -16,7 +16,7 @@ import { isLoanHubCategorySlug } from '@/lib/loan-hub-categories';
 import { loanCategoryCanonicalPath } from '@/lib/loan-path';
 import { financeProductDescription } from '@/lib/finance-product-seo';
 import { breadcrumbJsonLd } from '@/lib/seo-json-ld';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 
 export function LoanDetailView({ loan, id }: { loan: FinanceLoan; id: string }) {
   const title = loan.seoTitle || loan.name;
@@ -166,6 +166,6 @@ export async function loanDetailMetadata(id: string): Promise<Metadata> {
       }),
     });
   } catch {
-    return { title: 'Loan', alternates: { canonical: `/finance/loans/${id}` } };
+    return { title: 'Loan', alternates: { canonical: `/web/finance/loans/${id}` } };
   }
 }

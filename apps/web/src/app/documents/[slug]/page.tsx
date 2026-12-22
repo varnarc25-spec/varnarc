@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { notFound } from 'next/navigation';
 import type { DocumentField } from '@varnarc/validation';
 import { PageShell } from '@/components/layout/page-shell';
@@ -56,7 +56,7 @@ export async function generateMetadata({
     return {
       title: data.seoTitle,
       description: data.seoDescription,
-      alternates: { canonical: data.canonicalUrl || `/documents/${slug}` },
+      alternates: { canonical: data.canonicalUrl || `/web/documents/${slug}` },
     };
   } catch {
     return { title: 'Document' };

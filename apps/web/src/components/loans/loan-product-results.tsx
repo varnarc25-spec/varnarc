@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { FinanceLoan } from '@/services/finance';
 import type { CursorMeta } from '@/services/api-client';
 import { LoanProductCard } from '@/components/loans/loan-product-card';

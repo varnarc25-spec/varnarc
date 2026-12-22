@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { ConstructionLinkItem } from '@/components/construction/types';
 import { ConstructionSection } from '@/components/construction/construction-section';
 import { cn, cx } from '@/components/construction/styles';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { LucideIcon } from 'lucide-react';
 import { Calculator } from 'lucide-react';
 import { cn, cx } from '@/components/construction/styles';

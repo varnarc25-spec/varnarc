@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { AiToolCard } from '@/components/ai-tools/ai-tool-card';
@@ -9,7 +9,7 @@ import { apiPublicFetch } from '@/services/api-client';
 export const metadata: Metadata = {
   title: 'New AI Tools',
   description: 'Recently added AI tools on Varnarc.',
-  alternates: { canonical: '/ai-tools/new' },
+  alternates: { canonical: '/web/ai-tools/new' },
 };
 
 export const revalidate = 60;

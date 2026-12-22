@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { ProfessionalCard } from '@/lib/construction/professionals-directory/api';
 import { trackProfessionalCtaClicked } from '@/lib/construction/analytics';
 import { cn } from '@/components/construction/styles';

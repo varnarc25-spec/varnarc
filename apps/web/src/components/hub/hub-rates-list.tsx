@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { HubIcon } from '@/components/hub/hub-icons';
 
 export type HubListItem = {

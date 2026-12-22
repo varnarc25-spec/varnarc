@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useEffect } from 'react';
 import { cn, cx } from '@/components/construction/styles';
 import type { AskCatalogItem, AskExtractedValues, AskIntentKind } from '@/lib/construction/ask';

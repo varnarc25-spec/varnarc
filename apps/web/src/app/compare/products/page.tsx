@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { redirect } from 'next/navigation';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
@@ -8,7 +8,7 @@ import { fetchComparisons } from '@/services/content';
 export const metadata: Metadata = {
   title: 'Product Comparisons',
   description: 'Side-by-side product and service comparisons.',
-  alternates: { canonical: '/compare/products' },
+  alternates: { canonical: '/web/compare/products' },
 };
 
 export const revalidate = 60;

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 
 export const metadata: Metadata = {
   title: 'Methodology',
   description:
     'How Varnarc researches, calculates, compares, and reviews products and services across finance, construction, automobile, and solar.',
-  alternates: { canonical: '/methodology' },
+  alternates: { canonical: '/web/methodology' },
 };
 
 export default function MethodologyPage() {

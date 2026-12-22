@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { fetchAutomobileManufacturers } from '@/services/automobile';
@@ -7,7 +7,7 @@ import { fetchAutomobileManufacturers } from '@/services/automobile';
 export const metadata: Metadata = {
   title: 'Automobile Manufacturers',
   description: 'Browse car and two-wheeler manufacturers and their vehicle lineups.',
-  alternates: { canonical: '/automobile/manufacturers' },
+  alternates: { canonical: '/web/automobile/manufacturers' },
 };
 
 export const revalidate = 60;

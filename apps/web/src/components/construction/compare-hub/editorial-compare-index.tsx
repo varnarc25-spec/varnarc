@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import {
   COMPARE_CATEGORIES,
   COMPARE_HUB_QUALIFICATION,

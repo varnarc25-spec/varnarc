@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { recommendComparableCatalogPair } from '@varnarc/validation';
 import { ConstructionSection } from '@/components/construction/construction-section';
 import { ComparisonCard } from '@/components/construction/comparison-card';

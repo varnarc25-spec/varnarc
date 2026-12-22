@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useEffect, useMemo, useState } from 'react';
 import { formatInr } from '@/components/loans/loan-format';
 import { useLapDecision } from '@/components/loans/loan-against-property-decision-context';
@@ -302,7 +302,9 @@ export function LapLtv() {
               <span className="mx-2 text-[var(--lap-border)]" aria-hidden>
                 |
               </span>
-              <span className="font-semibold text-[var(--lap-navy)]">Equity after requested loan</span>{' '}
+              <span className="font-semibold text-[var(--lap-navy)]">
+                Equity after requested loan
+              </span>{' '}
               {remainingPct.toFixed(1)}%. Planning visual only — not an approval meter.
             </p>
           </div>

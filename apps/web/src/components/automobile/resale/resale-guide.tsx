@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 
 export const RESALE_FAQS: Array<{ question: string; answer: string }> = [
   {

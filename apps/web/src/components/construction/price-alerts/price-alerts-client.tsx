@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PRICE_ALERT_CONDITIONS, PRICE_ALERT_QUALIFICATION } from '@varnarc/validation';
 import { cn, cx } from '@/components/construction/styles';

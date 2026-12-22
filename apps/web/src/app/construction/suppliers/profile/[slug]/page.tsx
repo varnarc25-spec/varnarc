@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { ConstructionSeo } from '@/components/construction/construction-seo';
 import { fetchSupplierProfile } from '@/lib/construction/supplier-directory/api';
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
     description:
       profile.description?.slice(0, 155) ||
       `${profile.businessName} — construction supplier on Varnarc.`,
-    alternates: { canonical: `/construction/suppliers/profile/${slug}` },
+    alternates: { canonical: `/web/construction/suppliers/profile/${slug}` },
   };
 }
 

@@ -6,7 +6,7 @@ import { apiPublicFetch } from '@/services/api-client';
 export const metadata: Metadata = {
   title: 'Latest document templates',
   description: 'Recently published document templates on Varnarc.',
-  alternates: { canonical: '/documents/latest' },
+  alternates: { canonical: '/web/documents/latest' },
 };
 
 export const revalidate = 60;

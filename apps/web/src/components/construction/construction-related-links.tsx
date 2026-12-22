@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { ConstructionLinkItem } from '@/components/construction/types';
 import { RelatedTools } from '@/components/construction/related-tools';
 import { RelatedGuides } from '@/components/construction/related-guides';

@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: data.name,
       description: data.description ?? undefined,
-      alternates: { canonical: `/categories/${slug}` },
+      alternates: { canonical: `/web/categories/${slug}` },
     };
   } catch {
-    return { title: slug, alternates: { canonical: `/categories/${slug}` } };
+    return { title: slug, alternates: { canonical: `/web/categories/${slug}` } };
   }
 }
 
@@ -49,11 +49,7 @@ export default async function CategoryPage({ params }: Props) {
       ]}
     >
       <div className="mb-6">
-        <SubscribeButton
-          subscriptionType="category"
-          target={slug}
-          label={`Follow ${name}`}
-        />
+        <SubscribeButton subscriptionType="category" target={slug} label={`Follow ${name}`} />
       </div>
       <ArticlesQueryGrid limit={6} />
     </PageShell>

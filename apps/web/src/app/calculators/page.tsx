@@ -8,7 +8,7 @@ import { quickTools } from '@/features/home/static-data';
 export const metadata: Metadata = {
   title: 'Calculators',
   description: 'Finance and planning calculators.',
-  alternates: { canonical: '/calculators' },
+  alternates: { canonical: '/web/calculators' },
 };
 
 export const revalidate = 60;

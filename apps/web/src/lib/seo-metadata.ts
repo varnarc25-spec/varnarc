@@ -3,6 +3,7 @@ import { isSitePagePath, sitePageSlugFromPath } from '@varnarc/validation';
 import { apiPublicFetch } from '@/services/api-client';
 import { brandTitleOnce } from '@/lib/seo-defaults';
 import { getPublicSiteUrlSync } from '@/lib/public-site-url';
+import { toPublicCanonical, toWebPath } from '@/lib/web-path';
 
 export type SeoOverride = {
   title?: string | null;
@@ -141,10 +142,13 @@ export async function buildSeoMetadata(input: SeoMetadataInput): Promise<Metadat
   const rawTitle = override?.title?.trim() || input.title;
   const title = brandTitleOnce(rawTitle);
   const description = override?.description?.trim() || input.description?.trim() || undefined;
-  const canonical =
+  const publicPath = toWebPath(path);
+  const canonical = toPublicCanonical(
     override?.canonicalUrl?.trim() ||
-    input.canonicalUrl?.trim() ||
-    (path.startsWith('http') ? path : `${baseUrl}${path}`);
+      input.canonicalUrl?.trim() ||
+      (path.startsWith('http') ? path : `${baseUrl}${publicPath}`),
+    baseUrl,
+  );
   const ogImage = override?.ogImage?.trim() || input.image?.trim() || undefined;
   const twitterCard =
     override?.twitterCard === 'summary_large_image' ? 'summary_large_image' : 'summary';
@@ -154,13 +158,13 @@ export async function buildSeoMetadata(input: SeoMetadataInput): Promise<Metadat
     description,
     keywords: override?.metaKeywords?.trim() || undefined,
     alternates: {
-      canonical: canonical.startsWith('http') ? canonical : path,
+      canonical: canonical.startsWith('http') ? canonical : publicPath,
     },
     robots: parseRobots(override?.robots),
     openGraph: {
       title,
       description,
-      url: canonical.startsWith('http') ? canonical : `${baseUrl}${path}`,
+      url: canonical.startsWith('http') ? canonical : `${baseUrl}${publicPath}`,
       type: 'website',
       images: ogImage ? [{ url: ogImage }] : undefined,
       locale: override?.language ?? undefined,

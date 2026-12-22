@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { ConstructionSeo } from '@/components/construction/construction-seo';
 import { VcciPublishedView, VcciUnpublishedView } from '@/components/construction/vcci/vcci-views';

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { RelatedCalculators } from '@/components/automobile/vehicle-card';
@@ -8,7 +8,7 @@ import { AUTOMOBILE_CALCULATOR_LINKS, fetchAutomobileDealers } from '@/services/
 export const metadata: Metadata = {
   title: 'Automobile Dealers',
   description: 'Find car dealers, showrooms, service centers, and charging stations.',
-  alternates: { canonical: '/automobile/dealers' },
+  alternates: { canonical: '/web/automobile/dealers' },
 };
 
 export default async function AutomobileDealersPage() {

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { SearchAutocomplete } from '@/components/search/search-autocomplete';
 import { SearchAiToggle } from '@/components/search/search-ai-toggle';
@@ -70,12 +70,12 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: query ? `/search?q=${encodeURIComponent(query)}` : '/search' },
+    alternates: { canonical: query ? `/web/search?q=${encodeURIComponent(query)}` : '/web/search' },
     robots: { index: false, follow: true },
     openGraph: {
       title,
       description,
-      url: query ? `/search?q=${encodeURIComponent(query)}` : '/search',
+      url: query ? `/web/search?q=${encodeURIComponent(query)}` : '/web/search',
     },
   };
 }
@@ -145,12 +145,16 @@ export default async function SearchPage({
           } as SearchResult,
         }))
       : Promise.resolve({ data: null as SearchResult | null }),
-    apiPublicFetch<PopularItem[]>('/search/popular?limit=8', { next: { revalidate: 60 } }).catch(() => ({
-      data: [] as PopularItem[],
-    })),
-    apiPublicFetch<PopularItem[]>('/search/trending?limit=8', { next: { revalidate: 60 } }).catch(() => ({
-      data: [] as PopularItem[],
-    })),
+    apiPublicFetch<PopularItem[]>('/search/popular?limit=8', { next: { revalidate: 60 } }).catch(
+      () => ({
+        data: [] as PopularItem[],
+      }),
+    ),
+    apiPublicFetch<PopularItem[]>('/search/trending?limit=8', { next: { revalidate: 60 } }).catch(
+      () => ({
+        data: [] as PopularItem[],
+      }),
+    ),
     isFeatureEnabled('search.ai.enabled'),
   ]);
 
@@ -194,7 +198,10 @@ export default async function SearchPage({
 
   return (
     <main className="site-container py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
@@ -271,7 +278,9 @@ export default async function SearchPage({
                 <li>
                   <Link
                     href={hrefWith({ type: undefined })}
-                    className={!type ? 'font-semibold text-[var(--varnarc-brand)]' : 'hover:underline'}
+                    className={
+                      !type ? 'font-semibold text-[var(--varnarc-brand)]' : 'hover:underline'
+                    }
                   >
                     All
                   </Link>

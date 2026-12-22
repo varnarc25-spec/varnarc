@@ -1,5 +1,6 @@
 import { headers as nextHeaders } from 'next/headers';
 import { SITEMAP_TYPES } from '@varnarc/validation';
+import { prefixSitemapXml } from '@/lib/web-path';
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
 const PROD_SITE_URL = 'https://varnarc.com';
@@ -42,7 +43,9 @@ export async function GET() {
     if (!xml || xml.trim().length < 100) {
       return new Response(buildSitemapIndex(publicUrl), { headers: respHeaders });
     }
-    return new Response(ensureProductionUrls(xml, publicUrl), { headers: respHeaders });
+    return new Response(prefixSitemapXml(ensureProductionUrls(xml, publicUrl)), {
+      headers: respHeaders,
+    });
   } catch {
     return new Response(buildSitemapIndex(publicUrl), { headers: respHeaders });
   }

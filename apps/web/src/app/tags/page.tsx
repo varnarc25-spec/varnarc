@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ModuleHubShell } from '@/components/hub/module-hub-shell';
 import { HubSectionHeader } from '@/components/hub/hub-section-header';
 import { HubIconGrid } from '@/components/hub/hub-icon-grid';
@@ -9,7 +9,7 @@ import { fetchTags } from '@/services/content';
 export const metadata: Metadata = {
   title: 'Tags',
   description: 'Browse content by tag.',
-  alternates: { canonical: '/tags' },
+  alternates: { canonical: '/web/tags' },
 };
 
 export const revalidate = 60;

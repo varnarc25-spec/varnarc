@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: data.seoDescription || data.summary,
     });
   } catch {
-    return { title: 'Guide', alternates: { canonical: `/finance/guides/${slug}` } };
+    return { title: 'Guide', alternates: { canonical: `/web/finance/guides/${slug}` } };
   }
 }
 

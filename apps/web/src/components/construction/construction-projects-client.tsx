@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from '@varnarc/ui';

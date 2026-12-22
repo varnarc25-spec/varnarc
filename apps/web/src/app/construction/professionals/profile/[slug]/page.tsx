@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { ConstructionSeo } from '@/components/construction/construction-seo';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
     description:
       profile.description?.slice(0, 155) ||
       `${profile.businessName} — construction professional listing on Varnarc.`,
-    alternates: { canonical: `/construction/professionals/profile/${slug}` },
+    alternates: { canonical: `/web/construction/professionals/profile/${slug}` },
   };
 }
 

@@ -1,7 +1,8 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { usePathname } from 'next/navigation';
+import { fromWebPath } from '@/lib/web-path';
 
 const LINKS = [
   { href: '/profile', label: 'Profile' },
@@ -15,7 +16,7 @@ const LINKS = [
 ] as const;
 
 export function AccountNav() {
-  const pathname = usePathname();
+  const pathname = fromWebPath(usePathname() || '/');
 
   return (
     <nav className="mb-6 flex flex-wrap gap-2 text-sm" aria-label="Account">

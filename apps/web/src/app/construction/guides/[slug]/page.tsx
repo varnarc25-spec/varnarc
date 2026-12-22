@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { ConstructionSeo } from '@/components/construction/construction-seo';
 import { RelatedArticles } from '@/components/construction/related-articles';
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: data.summary,
     });
   } catch {
-    return { title: 'Guide', alternates: { canonical: `/construction/guides/${slug}` } };
+    return { title: 'Guide', alternates: { canonical: `/web/construction/guides/${slug}` } };
   }
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { DirectoryBrowseResults } from '@/components/directory/directory-browse-results';
 import { DirectorySearchForm } from '@/components/directory/directory-widgets';
 import { JsonLd, breadcrumbJsonLd } from '@/components/seo/json-ld';
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Search Local Providers | Varnarc Directory',
   description:
     'Search businesses, professionals, and service providers by service, location and filters.',
-  alternates: { canonical: '/directory/search' },
+  alternates: { canonical: '/web/directory/search' },
 };
 
 export const revalidate = 60;

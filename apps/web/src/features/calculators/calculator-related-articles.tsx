@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useCallback, useEffect, useState } from 'react';
 import { ArticleThumbnail } from '@/components/articles/article-thumbnail';
 import { getApiBaseUrl } from '@/lib/runtime-public-env';

@@ -9,7 +9,7 @@ import { fetchPageBySlug } from '@/services/content';
 const fallbackMetadata: Metadata = {
   title: 'Terms of Service',
   description: legalContent.terms.description,
-  alternates: { canonical: '/terms' },
+  alternates: { canonical: '/web/terms' },
 };
 
 function normalizeTermsContent(content: string) {
@@ -59,7 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
       entityType: 'page',
       entityId: data.id,
       path: '/terms',
-      canonicalUrl: '/terms',
+      canonicalUrl: '/web/terms',
       title: data.seo?.title || data.title,
       description: data.seo?.description || legalContent.terms.description,
     });

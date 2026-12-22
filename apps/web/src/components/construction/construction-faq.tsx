@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ChevronDown } from 'lucide-react';
 import type { ConstructionFaqItem } from '@/components/construction/types';
 import { ConstructionSection } from '@/components/construction/construction-section';

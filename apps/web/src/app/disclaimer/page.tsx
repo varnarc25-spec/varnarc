@@ -10,7 +10,7 @@ import { fetchPageBySlug } from '@/services/content';
 const fallbackMetadata: Metadata = {
   title: 'Disclaimer',
   description: legalContent.disclaimer.description,
-  alternates: { canonical: '/disclaimer' },
+  alternates: { canonical: '/web/disclaimer' },
 };
 
 function normalizeDisclaimerContent(content: string) {
@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       entityType: 'page',
       entityId: data.id,
       path: '/disclaimer',
-      canonicalUrl: '/disclaimer',
+      canonicalUrl: '/web/disclaimer',
       title: data.seo?.title || data.title,
       description: data.seo?.description || legalContent.disclaimer.description,
     });

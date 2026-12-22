@@ -6,6 +6,7 @@ export function PageShell({
   description,
   breadcrumbs,
   illustration,
+  illustrationPercent,
   heroExtra,
   children,
 }: {
@@ -13,6 +14,8 @@ export function PageShell({
   description?: string;
   breadcrumbs?: Array<{ label: string; href?: string }>;
   illustration?: ReactNode;
+  /** Width of the hero image as a percentage of the hero row. */
+  illustrationPercent?: number | null;
   heroExtra?: ReactNode;
   children: ReactNode;
 }) {
@@ -32,7 +35,18 @@ export function PageShell({
             ) : null}
             {heroExtra}
           </div>
-          {illustration ? <div className="shrink-0 sm:pt-1">{illustration}</div> : null}
+          {illustration ? (
+            illustrationPercent != null ? (
+              <div
+                className="mx-auto w-full sm:mx-0 sm:pt-1 [&_img]:h-auto [&_img]:w-full [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-none"
+                style={{ width: `min(100%, ${illustrationPercent}%)`, maxWidth: '100%' }}
+              >
+                {illustration}
+              </div>
+            ) : (
+              <div className="shrink-0 sm:pt-1">{illustration}</div>
+            )
+          ) : null}
         </div>
         <div className="mt-8">{children}</div>
       </div>

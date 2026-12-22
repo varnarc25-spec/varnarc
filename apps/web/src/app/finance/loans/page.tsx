@@ -17,6 +17,7 @@ import {
 } from '@/services/finance';
 import { fetchArticles, type ArticleListItem } from '@/services/content';
 import { buildFinancePageMetadata, getFinancePageContent } from '@/lib/finance-page-seo';
+import { toWebPath } from '@/lib/web-path';
 import { pickLoanFaqs } from '@/lib/loan-hub-faqs';
 import type { LoanEducationModulesCms } from '@/lib/loan-hub-education';
 import {
@@ -66,7 +67,7 @@ export async function generateMetadata({
     ...metadata,
     alternates: {
       ...metadata.alternates,
-      canonical: loansHubCanonicalPath(),
+      canonical: toWebPath(loansHubCanonicalPath()),
     },
     robots: filtered
       ? { index: false, follow: true }
@@ -151,7 +152,7 @@ export default async function FinanceLoansPage({ searchParams }: { searchParams:
   // Legacy: /finance/loans?categorySlug=personal-loan → /finance/loans/personal-loan
   if (params.categorySlug && isLoanHubCategorySlug(params.categorySlug)) {
     const target = buildLegacyCategoryRedirect(params.categorySlug, params);
-    if (target) permanentRedirect(target);
+    if (target) permanentRedirect(toWebPath(target));
   }
 
   const sort = (params.sort as LoanListOptions['sort']) || 'recommended';

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useMemo, useState } from 'react';
 import type { ConstructionTimelinePhase } from '@/services/construction';
 import { getEstimateReportUrl } from '@/services/construction';

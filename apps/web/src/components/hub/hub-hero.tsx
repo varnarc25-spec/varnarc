@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { HubHeroSearch } from '@/components/hub/hub-hero-search';
 import { HubHeroOverview } from '@/components/hub/hub-hero-overview';

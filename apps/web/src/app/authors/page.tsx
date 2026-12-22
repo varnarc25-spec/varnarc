@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 
 export const metadata: Metadata = {
   title: 'Authors & reviewers',
   description:
     'Meet the Varnarc editorial team. Financial and construction content is reviewed against admin-published data and our editorial policy.',
-  alternates: { canonical: '/authors' },
+  alternates: { canonical: '/web/authors' },
 };
 
 const PROFILES = [

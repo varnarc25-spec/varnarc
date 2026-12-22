@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { BadgeCheck, MapPin, Phone } from 'lucide-react';
 import {
   categoryNames,

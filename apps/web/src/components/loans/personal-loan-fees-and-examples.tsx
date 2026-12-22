@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { formatInr } from '@/components/loans/loan-format';
 import { LoanSectionHeader } from '@/components/loans/loan-section-header';
 import { buildPersonalLoanEmiExampleRows, PERSONAL_LOAN_EMI_TABLE } from '@/lib/personal-loan-page';

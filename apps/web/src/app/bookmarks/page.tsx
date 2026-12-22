@@ -10,7 +10,7 @@ import { getApiAccessToken } from '@/lib/api';
 export const metadata: Metadata = {
   title: 'Bookmarks',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/bookmarks' },
+  alternates: { canonical: '/web/bookmarks' },
 };
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';

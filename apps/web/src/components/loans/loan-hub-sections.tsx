@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Suspense } from 'react';
 import type { FinanceCategory, FinanceGuide } from '@/services/finance';
 import { financeCompareLoansPath, calculatorHref } from '@/lib/finance-routes';

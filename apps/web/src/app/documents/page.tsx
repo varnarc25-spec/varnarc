@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ModuleHubShell } from '@/components/hub/module-hub-shell';
 import { HubSectionHeader } from '@/components/hub/hub-section-header';
 import { apiPublicFetch } from '@/services/api-client';
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Free Documents, Forms & Templates',
   description:
     'Create professional documents online. Customize templates and download PDF or Word files in minutes.',
-  alternates: { canonical: '/documents' },
+  alternates: { canonical: '/web/documents' },
 };
 
 export const revalidate = 60;

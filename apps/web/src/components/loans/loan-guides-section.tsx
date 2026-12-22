@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { formatDate } from '@/lib/format';
 import type { LoanGuideCardModel } from '@/lib/loan-guides';
 import { financeGuidesPath } from '@/lib/finance-routes';

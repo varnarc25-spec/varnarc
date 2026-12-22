@@ -17,6 +17,7 @@ import {
   listPotentialConstructionCostCities,
   PRICE_HUB_MATERIALS,
 } from '@varnarc/validation';
+import { prefixSitemapXml, toWebPath } from '@/lib/web-path';
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
 const PROD_SITE_URL = 'https://varnarc.com';
@@ -146,7 +147,7 @@ function buildFallbackUrlSet(type: string, publicUrl: string) {
   const entries = paths
     .map(
       (p) =>
-        `  <url>\n    <loc>${publicUrl}${p}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
+        `  <url>\n    <loc>${publicUrl}${toWebPath(p)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
     )
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>`;
@@ -208,7 +209,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ type: s
     if (shouldUseFallback(normalized, xml)) {
       return new Response(fallback(), { headers: respHeaders });
     }
-    return new Response(ensureProductionUrls(xml, publicUrl), { headers: respHeaders });
+    return new Response(prefixSitemapXml(ensureProductionUrls(xml, publicUrl)), {
+      headers: respHeaders,
+    });
   } catch {
     return new Response(fallback(), { headers: respHeaders });
   }

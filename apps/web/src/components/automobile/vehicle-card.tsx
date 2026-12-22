@@ -2,7 +2,7 @@
 
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Card, CardDescription, CardHeader, CardTitle } from '@varnarc/ui';
 import { Car } from 'lucide-react';
 import { getApiBaseUrl } from '@/services/api-client';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Button, Card, CardContent, CardHeader, CardTitle } from '@varnarc/ui';
 import { SubscribeButton, type SubscriptionType } from '@/components/subscribe-button';
 
@@ -61,9 +61,7 @@ export function SubscriptionsForm() {
   function addRow(nextType: SubscriptionType, nextTarget: string) {
     const trimmed = nextTarget.trim();
     if (!trimmed) return;
-    const exists = items.some(
-      (row) => row.subscriptionType === nextType && row.target === trimmed,
-    );
+    const exists = items.some((row) => row.subscriptionType === nextType && row.target === trimmed);
     if (exists) {
       setMessage('Already subscribed to that.');
       return;
@@ -86,7 +84,10 @@ export function SubscriptionsForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ subscriptions: items }),
       });
-      const json = (await res.json()) as { error?: { message?: string }; data?: ContentSubscription[] };
+      const json = (await res.json()) as {
+        error?: { message?: string };
+        data?: ContentSubscription[];
+      };
       if (!res.ok) throw new Error(json.error?.message || 'Save failed');
       setItems(json.data ?? items);
       const feedRes = await fetch('/api/user/subscriptions/feed?limit=12');
@@ -102,9 +103,9 @@ export function SubscriptionsForm() {
 
   const pickerOptions: Array<{ slug: string; name: string }> =
     subscriptionType === 'category'
-      ? catalog?.categories ?? []
+      ? (catalog?.categories ?? [])
       : subscriptionType === 'tag'
-        ? catalog?.tags ?? []
+        ? (catalog?.tags ?? [])
         : subscriptionType === 'author'
           ? (catalog?.authors ?? [])
               .filter((author) => author.username)
@@ -126,7 +127,10 @@ export function SubscriptionsForm() {
           {feed.length ? (
             <ul className="space-y-3">
               {feed.map((article) => (
-                <li key={article.id} className="rounded-lg border border-[var(--varnarc-border)] p-3">
+                <li
+                  key={article.id}
+                  className="rounded-lg border border-[var(--varnarc-border)] p-3"
+                >
                   <Link
                     href={`/articles/${article.slug}`}
                     className="font-medium text-[var(--varnarc-brand)] hover:underline"
@@ -141,7 +145,8 @@ export function SubscriptionsForm() {
             </ul>
           ) : (
             <p className="text-sm text-[var(--varnarc-subtle)]">
-              Follow authors, categories, tags, or topics below to build a personalized article feed.
+              Follow authors, categories, tags, or topics below to build a personalized article
+              feed.
             </p>
           )}
         </CardContent>

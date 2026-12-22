@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { cn, cx } from '@/components/construction/styles';
 
 export function ComparisonCard({

@@ -8,7 +8,7 @@ import { apiServerFetch } from '@/lib/api';
 export const metadata: Metadata = {
   title: 'Saved Calculations',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/saved-calculations' },
+  alternates: { canonical: '/web/saved-calculations' },
 };
 
 type SavedRow = {
@@ -36,7 +36,7 @@ export default async function SavedCalculationsPage() {
       {result.error ? <p className="mb-4 text-sm text-red-600">{result.error}</p> : null}
       <p className="mb-4 text-sm text-slate-600">
         Looking for construction calculator saves?{' '}
-        <a href="/construction/saved-calculations" className="font-semibold text-[#f97316]">
+        <a href="/web/construction/saved-calculations" className="font-semibold text-[#f97316]">
           Open construction saved calculations
         </a>
         .

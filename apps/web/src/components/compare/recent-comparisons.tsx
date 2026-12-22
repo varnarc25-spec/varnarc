@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ArrowRight, History } from 'lucide-react';
 import { COMPARE_CATEGORY_META } from '@/lib/compare-hub';
 import {

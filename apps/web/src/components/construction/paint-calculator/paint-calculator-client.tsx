@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   DEFAULT_PAINT_COVERAGE_M2_PER_L,

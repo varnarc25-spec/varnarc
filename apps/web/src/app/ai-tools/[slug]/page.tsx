@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { AiAffiliateCta } from '@/components/ai-tools/ai-affiliate-cta';
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       return {
         title: copy.title,
         description: category.description?.trim() || copy.description,
-        alternates: { canonical: `/ai-tools/${category.slug}` },
+        alternates: { canonical: `/web/ai-tools/${category.slug}` },
         robots: { index: true, follow: true },
       };
     } catch {

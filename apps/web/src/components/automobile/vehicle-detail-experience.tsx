@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Car } from 'lucide-react';
 
 export type VehicleDetailFact = { label: string; value: string };

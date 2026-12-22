@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { PageShell } from '@/components/layout/page-shell';
 import { AutomobileSeo } from '@/components/automobile/automobile-seo';
 import { AutomobileVehicleCard } from '@/components/automobile/vehicle-card';
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } catch {
     return {
       title: 'Manufacturer',
-      alternates: { canonical: `/automobile/manufacturers/${slug}` },
+      alternates: { canonical: `/web/automobile/manufacturers/${slug}` },
     };
   }
 }

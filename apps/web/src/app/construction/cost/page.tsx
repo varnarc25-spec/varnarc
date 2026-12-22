@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ConstructionSeo } from '@/components/construction/construction-seo';
 import { ConstructionBreadcrumbs } from '@/components/construction/construction-breadcrumbs';
 import {

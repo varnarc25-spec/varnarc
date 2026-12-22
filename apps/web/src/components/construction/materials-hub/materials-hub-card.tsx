@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { HardHat } from 'lucide-react';
 import type { MaterialHubCard } from '@/lib/construction/materials-hub/catalog';
 import { cn, cx } from '@/components/construction/styles';

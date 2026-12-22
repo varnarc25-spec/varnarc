@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -95,7 +95,9 @@ export function SearchAutocomplete({
           {loading ? <p className="text-sm text-[var(--varnarc-subtle)]">Searching…</p> : null}
           {data?.titles?.length ? (
             <div className="mb-3">
-              <p className="mb-1 text-xs font-semibold uppercase text-[var(--varnarc-subtle)]">Titles</p>
+              <p className="mb-1 text-xs font-semibold uppercase text-[var(--varnarc-subtle)]">
+                Titles
+              </p>
               <ul className="space-y-1">
                 {data.titles.map((t) => (
                   <li key={`${t.entityType}-${t.url}`}>
@@ -105,7 +107,9 @@ export function SearchAutocomplete({
                       onClick={() => setOpen(false)}
                     >
                       {t.title}
-                      <span className="ml-2 text-xs text-[var(--varnarc-subtle)]">{t.entityType}</span>
+                      <span className="ml-2 text-xs text-[var(--varnarc-subtle)]">
+                        {t.entityType}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -114,7 +118,9 @@ export function SearchAutocomplete({
           ) : null}
           {data?.keywords?.length ? (
             <div className="mb-3">
-              <p className="mb-1 text-xs font-semibold uppercase text-[var(--varnarc-subtle)]">Keywords</p>
+              <p className="mb-1 text-xs font-semibold uppercase text-[var(--varnarc-subtle)]">
+                Keywords
+              </p>
               <ul className="flex flex-wrap gap-2">
                 {data.keywords.map((k) => (
                   <li key={k}>
@@ -132,7 +138,9 @@ export function SearchAutocomplete({
           ) : null}
           {data?.categories?.length ? (
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase text-[var(--varnarc-subtle)]">Categories</p>
+              <p className="mb-1 text-xs font-semibold uppercase text-[var(--varnarc-subtle)]">
+                Categories
+              </p>
               <ul className="flex flex-wrap gap-2">
                 {data.categories.map((c) => (
                   <li key={c}>

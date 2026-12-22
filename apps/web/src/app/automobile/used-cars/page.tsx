@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { AutomobileSeo } from '@/components/automobile/automobile-seo';
 import { RelatedCalculators } from '@/components/automobile/vehicle-card';
 import { ContentLayout } from '@/components/layout/content-layout';

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   compareConstructionScenarios,
@@ -213,7 +213,7 @@ export function ScenarioCompareClient({
 
   async function shareComparison() {
     const encoded = encodeScenarioSharePayload(scenarios);
-    const url = `${window.location.origin}/construction/scenario-compare?${SHARE_PARAM}=${encoded}`;
+    const url = `${window.location.origin}/web/construction/scenario-compare?${SHARE_PARAM}=${encoded}`;
     // Replace state so the shareable URL is stable but remains noindex via query
     window.history.replaceState({}, '', `${window.location.pathname}?${SHARE_PARAM}=${encoded}`);
     try {

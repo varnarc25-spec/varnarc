@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import {
   AlertTriangle,
   ArrowRight,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: 'About Varnarc',
   description:
     'Learn about Varnarc, a platform for calculators, comparisons, guides, reviews, directories, and smart tools that help people make better everyday decisions.',
-  alternates: { canonical: '/about' },
+  alternates: { canonical: '/web/about' },
 };
 
 const bodySm = 'text-[13px] leading-5';

@@ -12,7 +12,7 @@ import { formatDate } from '@/lib/format';
 export const metadata: Metadata = {
   title: 'Articles',
   description: 'Guides, news, and insights from Varnarc.',
-  alternates: { canonical: '/articles' },
+  alternates: { canonical: '/web/articles' },
 };
 
 export const revalidate = 60;

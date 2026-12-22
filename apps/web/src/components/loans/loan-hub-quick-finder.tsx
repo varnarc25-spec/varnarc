@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState, useTransition, type FormEvent } from 'react';
 import type { FinanceCategory } from '@/services/finance';

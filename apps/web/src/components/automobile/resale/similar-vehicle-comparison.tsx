@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { formatInrCompact, parseInrAmount } from '@varnarc/validation';
 import { trackAutomobileEvent } from '@/lib/automobile/analytics';
 import { apiClientFetch } from '@/services/api-client';

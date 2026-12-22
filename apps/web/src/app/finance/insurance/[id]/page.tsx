@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: data.seoDescription || data.coverage,
     });
   } catch {
-    return { title: 'Insurance', alternates: { canonical: `/finance/insurance/${id}` } };
+    return { title: 'Insurance', alternates: { canonical: `/web/finance/insurance/${id}` } };
   }
 }
 

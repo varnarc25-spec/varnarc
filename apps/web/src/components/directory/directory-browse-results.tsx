@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { List, Map as MapIcon } from 'lucide-react';
 import { DirectoryProviderCard } from '@/components/directory/directory-provider-card';
 import type { DirectoryListing } from '@/lib/directory-hub';

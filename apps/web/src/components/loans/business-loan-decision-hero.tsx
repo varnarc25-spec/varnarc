@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { CmsMediaImage } from '@/components/cms/cms-media-image';
 import { useBusinessLoanDecision } from '@/components/loans/business-loan-decision-context';
 import {

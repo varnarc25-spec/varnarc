@@ -26,13 +26,14 @@ const nextConfig: NextConfig = withSecurityHeaders(
     async headers() {
       return getCdnHeaderRules();
     },
-    async redirects() {
+    async rewrites() {
       return [
-        {
-          source: '/home',
-          destination: '/',
-          permanent: true,
-        },
+        { source: '/web', destination: '/' },
+        { source: '/web/:path*', destination: '/:path*' },
+      ];
+    },
+    async redirects() {
+      const pageRedirects = [
         {
           source: '/blog',
           destination: '/articles',
@@ -60,7 +61,7 @@ const nextConfig: NextConfig = withSecurityHeaders(
         },
         {
           source: '/digitalmarketing/:path*',
-          destination: '/',
+          destination: '/web',
           permanent: true,
         },
         {
@@ -278,6 +279,32 @@ const nextConfig: NextConfig = withSecurityHeaders(
           destination: '/automobile/calculators/ev-vs-petrol',
           permanent: true,
         },
+      ];
+      const prefixed = pageRedirects.flatMap((rule) => {
+        const destination =
+          rule.destination === '/'
+            ? '/web'
+            : rule.destination.startsWith('/web')
+              ? rule.destination
+              : `/web${rule.destination}`;
+        const webSource = rule.source.startsWith('/web') ? rule.source : `/web${rule.source}`;
+        return [
+          { ...rule, destination },
+          { ...rule, source: webSource, destination },
+        ];
+      });
+      return [
+        {
+          source: '/home',
+          destination: '/web',
+          permanent: true,
+        },
+        {
+          source: '/',
+          destination: '/web',
+          permanent: true,
+        },
+        ...prefixed,
       ];
     },
   }),

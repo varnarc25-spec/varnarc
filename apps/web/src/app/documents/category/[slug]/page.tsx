@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { notFound } from 'next/navigation';
 import { PageShell } from '@/components/layout/page-shell';
 import { ApiError, apiPublicFetch } from '@/services/api-client';
@@ -27,7 +27,7 @@ export async function generateMetadata({
     return {
       title: data.category.seoTitle || data.category.name,
       description: data.category.seoDescription || data.category.description || undefined,
-      alternates: { canonical: `/documents/category/${slug}` },
+      alternates: { canonical: `/web/documents/category/${slug}` },
     };
   } catch {
     return { title: 'Documents' };

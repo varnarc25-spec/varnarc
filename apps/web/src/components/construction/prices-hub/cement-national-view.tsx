@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ConstructionFAQ } from '@/components/construction/construction-faq';
 import { cn, cx } from '@/components/construction/styles';
 import type { PriceObservation } from '@/lib/construction/prices-hub/api';

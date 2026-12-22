@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/layout/page-shell';
-import { CodeBlock, DeveloperDocSection, DeveloperPortalNav } from '@/components/developers/developer-portal-nav';
+import {
+  CodeBlock,
+  DeveloperDocSection,
+  DeveloperPortalNav,
+} from '@/components/developers/developer-portal-nav';
 import { WEBHOOK_EVENTS } from '@varnarc/validation';
 
 export const metadata: Metadata = {
   title: 'Webhooks',
   description: 'Subscribe to Varnarc Platform events with signed webhook deliveries.',
-  alternates: { canonical: '/developers/docs/webhooks' },
+  alternates: { canonical: '/web/developers/docs/webhooks' },
 };
 
 export default function DeveloperWebhooksPage() {
@@ -48,9 +52,11 @@ X-Varnarc-Signature: sha256=<hmac_hex>
 
         <DeveloperDocSection title="Verifying signatures">
           <p>
-            When a webhook endpoint has a secret configured, Varnarc signs the raw JSON body with HMAC-SHA256. Compare
-            the <code className="rounded bg-slate-100 px-1">X-Varnarc-Signature</code> header (prefix{' '}
-            <code className="rounded bg-slate-100 px-1">sha256=</code>) against your own HMAC of the request body.
+            When a webhook endpoint has a secret configured, Varnarc signs the raw JSON body with
+            HMAC-SHA256. Compare the{' '}
+            <code className="rounded bg-slate-100 px-1">X-Varnarc-Signature</code> header (prefix{' '}
+            <code className="rounded bg-slate-100 px-1">sha256=</code>) against your own HMAC of the
+            request body.
           </p>
           <CodeBlock>{`import { createHmac, timingSafeEqual } from 'node:crypto';
 
@@ -64,8 +70,9 @@ function verifySignature(body: string, secret: string, header: string | null) {
 
         <DeveloperDocSection title="Managing endpoints">
           <p>
-            Webhook endpoints are configured in the admin API console under <strong>API → Webhooks</strong>. You can
-            send test deliveries and inspect delivery logs from the same console.
+            Webhook endpoints are configured in the admin API console under{' '}
+            <strong>API → Webhooks</strong>. You can send test deliveries and inspect delivery logs
+            from the same console.
           </p>
         </DeveloperDocSection>
       </div>

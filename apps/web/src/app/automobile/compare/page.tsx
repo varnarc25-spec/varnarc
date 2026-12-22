@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { fetchAutomobileCompare, fetchAutomobileVehicles } from '@/services/automobile';
@@ -15,7 +15,7 @@ export async function generateMetadata({
   return {
     title: 'Compare Vehicles',
     description: 'Side-by-side comparison of vehicles by specifications and price.',
-    alternates: { canonical: '/automobile/compare' },
+    alternates: { canonical: '/web/automobile/compare' },
     robots: hasPair ? { index: false, follow: true } : { index: true, follow: true },
   };
 }

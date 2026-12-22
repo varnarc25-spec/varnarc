@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useRouter } from 'next/navigation';
 import type { AutomobileModelSummary } from '@/services/automobile';
 import { trackAutomobileEvent } from '@/lib/automobile/analytics';

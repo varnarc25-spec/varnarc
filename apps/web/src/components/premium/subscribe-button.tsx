@@ -42,7 +42,7 @@ export function SubscribeButton({
         setError(json.error ?? 'Subscription failed');
         return;
       }
-      router.push('/membership');
+      router.push('/web/membership');
       router.refresh();
     } catch {
       setError('Subscription failed');

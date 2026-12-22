@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { AiCompareWidget } from '@/components/ai-tools/ai-compare-widget';
 import { type AiCompareResponse, type AiToolDetail } from '@/components/ai-tools/types';
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: `Side-by-side comparison of ${slugs.join(' vs ') || 'AI tools'}.`,
-    alternates: { canonical: `/ai-tools/compare/${pair}` },
+    alternates: { canonical: `/web/ai-tools/compare/${pair}` },
   };
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -33,7 +33,9 @@ export function SavedCalculationsList({ initial }: { initial: SavedRow[] }) {
     return (
       <div className="rounded-2xl border border-dashed border-slate-200 p-8 text-center">
         <p className="font-semibold text-[#0b1f3a]">No saved calculations</p>
-        <p className="mt-2 text-sm text-slate-600">Run a calculator and save results to revisit later.</p>
+        <p className="mt-2 text-sm text-slate-600">
+          Run a calculator and save results to revisit later.
+        </p>
         <Link
           href="/calculators"
           className="mt-4 inline-block rounded-lg bg-[#f97316] px-4 py-2 text-sm font-semibold text-white"

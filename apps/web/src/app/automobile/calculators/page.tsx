@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { AutomobileSeo } from '@/components/automobile/automobile-seo';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { HubIconGrid } from '@/components/hub/hub-icon-grid';

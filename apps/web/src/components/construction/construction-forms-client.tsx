@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useRef, useState } from 'react';
 import { Button } from '@varnarc/ui';
 import { getApiBaseUrl } from '@/services/api-client';

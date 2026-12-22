@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 
 const links = [
   { href: '/developers', label: 'Overview', exact: true },
@@ -35,13 +35,7 @@ export function DeveloperPortalNav({ active }: { active: string }) {
   );
 }
 
-export function DeveloperDocSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+export function DeveloperDocSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-bold text-[#0b1f3a]">{title}</h2>

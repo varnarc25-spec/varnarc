@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { notFound } from 'next/navigation';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { apiPublicFetch, ApiError } from '@/services/api-client';
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: data.displayName || username,
       description: data.bio || `Articles by ${data.displayName || username} on Varnarc.`,
-      alternates: { canonical: `/authors/${username}` },
+      alternates: { canonical: `/web/authors/${username}` },
     };
   } catch {
     return { title: 'Author' };

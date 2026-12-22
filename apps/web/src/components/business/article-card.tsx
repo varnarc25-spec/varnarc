@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Card, CardDescription, CardHeader, CardTitle } from '@varnarc/ui';
 import { ArticleThumbnail } from '@/components/articles/article-thumbnail';
 
@@ -22,7 +22,13 @@ export function ArticleCard({
   return (
     <Link href={href ?? `/articles/${slug}`} className="block transition hover:opacity-95">
       <Card className="h-full overflow-hidden">
-        <ArticleThumbnail title={title} imageUrl={imageUrl} categorySlug={categorySlug} category={category} size="md" />
+        <ArticleThumbnail
+          title={title}
+          imageUrl={imageUrl}
+          categorySlug={categorySlug}
+          category={category}
+          size="md"
+        />
         <CardHeader>
           <CardTitle className="text-lg">{title}</CardTitle>
           {excerpt ? <CardDescription className="line-clamp-3">{excerpt}</CardDescription> : null}

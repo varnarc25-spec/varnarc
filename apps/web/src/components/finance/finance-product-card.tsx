@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Card, CardDescription, CardHeader, CardTitle } from '@varnarc/ui';
 import { Landmark } from 'lucide-react';
 

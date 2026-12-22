@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { CarLoanDecisionProvider } from '@/components/loans/car-loan-decision-context';
 import { CarLoanAffordability } from '@/components/loans/car-loan-affordability';
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Car Loan Affordability Calculator | Varnarc',
   description:
     'Estimate an illustrative car budget from income, existing EMIs and down payment capacity. Not a lender approval.',
-  alternates: { canonical: '/calculators/car-loan-affordability' },
+  alternates: { canonical: '/web/calculators/car-loan-affordability' },
 };
 
 export default function CarLoanAffordabilityCalculatorPage() {

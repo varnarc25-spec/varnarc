@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { ReactNode } from 'react';
 import type { FinanceCategory } from '@/services/finance';
 import { ContextualLinkList } from '@/components/loans/contextual-link-list';

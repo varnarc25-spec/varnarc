@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { AskConstructionSearch } from '@/components/construction/ask/ask-construction-search';
 import { AskResultsClient } from '@/components/construction/ask/ask-results-client';

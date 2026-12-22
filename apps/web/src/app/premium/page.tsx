@@ -9,8 +9,9 @@ import { getApiAccessToken } from '@/lib/api';
 
 export const metadata: Metadata = {
   title: 'Premium Plans',
-  description: 'Upgrade to Varnarc Pro for ad-free browsing, premium calculators, and downloadable reports.',
-  alternates: { canonical: '/premium' },
+  description:
+    'Upgrade to Varnarc Pro for ad-free browsing, premium calculators, and downloadable reports.',
+  alternates: { canonical: '/web/premium' },
 };
 
 type Plan = {
@@ -26,7 +27,7 @@ type Plan = {
 export default async function PremiumPage() {
   const enabled = await isFeatureEnabled('premium.enabled');
   if (!enabled) {
-    redirect('/');
+    redirect('/web');
   }
 
   let plans: Plan[] = [];

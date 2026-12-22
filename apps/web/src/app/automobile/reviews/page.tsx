@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { RelatedCalculators } from '@/components/automobile/vehicle-card';
@@ -8,7 +8,7 @@ import { AUTOMOBILE_CALCULATOR_LINKS, fetchAutomobileReviews } from '@/services/
 export const metadata: Metadata = {
   title: 'Automobile Reviews',
   description: 'Vehicle reviews and ratings for cars, SUVs, and two-wheelers.',
-  alternates: { canonical: '/automobile/reviews' },
+  alternates: { canonical: '/web/automobile/reviews' },
 };
 
 export const revalidate = 60;
@@ -41,9 +41,13 @@ export default async function AutomobileReviewsPage() {
                     {review.title || review.product?.name || 'Review'}
                   </h2>
                   {review.rating != null ? (
-                    <span className="shrink-0 text-sm font-semibold text-[#ea580c]">{review.rating}/5</span>
+                    <span className="shrink-0 text-sm font-semibold text-[#ea580c]">
+                      {review.rating}/5
+                    </span>
                   ) : review.overallScore != null ? (
-                    <span className="shrink-0 text-sm font-semibold text-[#ea580c]">{review.overallScore}/5</span>
+                    <span className="shrink-0 text-sm font-semibold text-[#ea580c]">
+                      {review.overallScore}/5
+                    </span>
                   ) : null}
                 </div>
                 {review.vehicle?.name ? (

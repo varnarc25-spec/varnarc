@@ -47,7 +47,7 @@ export function NewsletterUnsubscribeForm({ defaultEmail = '' }: { defaultEmail?
       {done ? (
         <p className="text-sm text-[var(--varnarc-subtle)]">
           If you change your mind, you can subscribe again from the{' '}
-          <a href="/newsletter" className="text-[var(--varnarc-accent)] hover:underline">
+          <a href="/web/newsletter" className="text-[var(--varnarc-accent)] hover:underline">
             newsletter page
           </a>
           .

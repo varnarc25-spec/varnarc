@@ -6,6 +6,7 @@ import { getMaintenanceStatus } from './lib/maintenance';
 import { resolveSeoRedirect } from './lib/seo-redirects';
 import { resolveHostCanonicalRedirect } from './lib/www-canonical';
 import { isNextControlFlowError } from './lib/next-control-flow';
+import { fromWebPath, isReservedRootPath, toWebPath, WEB_PREFIX } from './lib/web-path';
 
 const STATIC_SEO_PATHS = new Set(['/favicon.ico', '/robots.txt', '/ads.txt', '/sitemap.xml']);
 
@@ -34,6 +35,14 @@ export async function middleware(request: NextRequest) {
       return NextResponse.next();
     }
 
+    if (!isReservedRootPath(pathname)) {
+      const url = request.nextUrl.clone();
+      url.pathname = toWebPath(pathname);
+      return NextResponse.redirect(url, 301);
+    }
+
+    const internalPath = fromWebPath(pathname);
+
     // Auth0 redirects here with ?error= when login fails (e.g. wrong audience).
     // Handle before auth0.middleware — otherwise the SDK throws and returns 500.
     if (pathname === '/auth/callback' && request.nextUrl.searchParams.has('error')) {
@@ -41,17 +50,17 @@ export async function middleware(request: NextRequest) {
         request.nextUrl.searchParams.get('error_description') ??
         request.nextUrl.searchParams.get('error') ??
         'Login failed';
-      const home = new URL('/', request.url);
+      const home = new URL(WEB_PREFIX, request.url);
       home.searchParams.set('login_error', description);
       return NextResponse.redirect(home);
     }
 
     if (!pathname.startsWith('/_next') && !pathname.startsWith('/api')) {
-      const redirect = await resolveSeoRedirect(pathname);
+      const redirect = await resolveSeoRedirect(internalPath);
       if (redirect) {
         const destination = redirect.targetPath.startsWith('http')
           ? redirect.targetPath
-          : new URL(redirect.targetPath, request.url).toString();
+          : new URL(toWebPath(redirect.targetPath), request.url).toString();
         return NextResponse.redirect(destination, redirect.redirectType === 302 ? 302 : 301);
       }
     }
@@ -59,12 +68,12 @@ export async function middleware(request: NextRequest) {
     if (
       !pathname.startsWith('/_next') &&
       !pathname.startsWith('/api') &&
-      pathname !== '/maintenance'
+      internalPath !== '/maintenance'
     ) {
       const maintenance = await getMaintenanceStatus();
       if (maintenance.active) {
         const url = request.nextUrl.clone();
-        url.pathname = '/maintenance';
+        url.pathname = toWebPath('/maintenance');
         if (maintenance.message) {
           url.searchParams.set('message', maintenance.message);
         }

@@ -135,7 +135,7 @@ export function DocumentGenerator({
       setStatus(payload?.error?.message ?? 'The document could not be saved.');
       return;
     }
-    window.location.href = `/account/documents/${payload.data.id}`;
+    window.location.href = `/web/account/documents/${payload.data.id}`;
   }
 
   function reset() {

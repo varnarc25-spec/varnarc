@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { PageShell } from '@/components/layout/page-shell';
 import { ConstructionMaterialCard } from '@/components/construction/construction-material-card';
 import { RelatedArticles } from '@/components/construction/related-articles';
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       entityId: data.id,
     });
   } catch {
-    return { title: 'Brand', alternates: { canonical: `/construction/brands/${slug}` } };
+    return { title: 'Brand', alternates: { canonical: `/web/construction/brands/${slug}` } };
   }
 }
 

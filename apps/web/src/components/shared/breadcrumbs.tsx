@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ChevronRight } from 'lucide-react';
 
 export type Crumb = { label: string; href?: string };
@@ -19,7 +19,10 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                   {item.label}
                 </Link>
               ) : (
-                <span className={last ? 'text-[var(--varnarc-ink)]' : undefined} aria-current={last ? 'page' : undefined}>
+                <span
+                  className={last ? 'text-[var(--varnarc-ink)]' : undefined}
+                  aria-current={last ? 'page' : undefined}
+                >
                   {item.label}
                 </span>
               )}

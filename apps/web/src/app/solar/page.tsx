@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: brandTitleOnce('Solar & Energy') },
   description:
     'Rooftop solar planning for Indian homes: payback, net metering, panel types, inverters, and subsidy context — not generic energy slogans.',
-  alternates: { canonical: '/solar' },
+  alternates: { canonical: '/web/solar' },
 };
 
 const links = [

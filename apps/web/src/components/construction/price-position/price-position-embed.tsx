@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import {
   MATERIAL_PRICE_POSITION_DEFAULT_WINDOW_DAYS,
   calculateMaterialPricePosition,

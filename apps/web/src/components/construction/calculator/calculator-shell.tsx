@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { ReactNode } from 'react';
 import { ConstructionBreadcrumbs } from '@/components/construction/construction-breadcrumbs';
 import { ConstructionSection } from '@/components/construction/construction-section';

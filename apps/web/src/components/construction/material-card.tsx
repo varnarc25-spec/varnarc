@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { HardHat } from 'lucide-react';
 import { cn, cx } from '@/components/construction/styles';
 import {

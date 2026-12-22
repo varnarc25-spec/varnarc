@@ -22,7 +22,7 @@ async function fetchInboxServer(token: string, limit = 50): Promise<InboxItem[]>
 export const metadata: Metadata = {
   title: 'Notifications',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/notifications' },
+  alternates: { canonical: '/web/notifications' },
 };
 
 export default async function NotificationsPage() {

@@ -8,7 +8,7 @@ import { auth0 } from '@/lib/auth0';
 export const metadata: Metadata = {
   title: 'My Subscriptions',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/subscriptions' },
+  alternates: { canonical: '/web/subscriptions' },
 };
 
 export default async function SubscriptionsPage() {

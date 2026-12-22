@@ -8,7 +8,7 @@ export function DeleteSavedDocument({ id }: { id: string }) {
       onClick={async () => {
         if (!window.confirm('Delete this saved document?')) return;
         const response = await fetch(`/api/documents/saved/${id}`, { method: 'DELETE' });
-        if (response.ok) window.location.href = '/account/documents';
+        if (response.ok) window.location.href = '/web/account/documents';
       }}
     >
       Delete saved document

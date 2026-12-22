@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContextualLinkList } from '@/components/loans/contextual-link-list';
 import { contextualLinksForSection } from '@/lib/loan-contextual-links';
 import { financeCreditScorePath } from '@/lib/finance-routes';

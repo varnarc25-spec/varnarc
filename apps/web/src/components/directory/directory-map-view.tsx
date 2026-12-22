@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 
 type Marker = {
   id: string;
@@ -26,7 +26,11 @@ export function DirectoryMapView({ markers }: { markers: Marker[] }) {
   }, [selected]);
 
   if (!markers.length) {
-    return <p className="text-sm text-[var(--varnarc-subtle)]">No mappable listings found for this view.</p>;
+    return (
+      <p className="text-sm text-[var(--varnarc-subtle)]">
+        No mappable listings found for this view.
+      </p>
+    );
   }
 
   return (
@@ -52,7 +56,10 @@ export function DirectoryMapView({ markers }: { markers: Marker[] }) {
             >
               <p className="font-medium">{marker.name}</p>
               <p className="text-[var(--varnarc-subtle)]">{marker.city || marker.address}</p>
-              <Link href={`/directory/${marker.slug}`} className="text-[var(--varnarc-brand)] hover:underline">
+              <Link
+                href={`/directory/${marker.slug}`}
+                className="text-[var(--varnarc-brand)] hover:underline"
+              >
                 View listing
               </Link>
             </button>

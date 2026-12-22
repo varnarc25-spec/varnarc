@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { AiToolCard } from '@/components/ai-tools/ai-tool-card';
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'My AI Tool Bookmarks',
   description: 'Saved AI tools and collections.',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/ai-tools/bookmarks' },
+  alternates: { canonical: '/web/ai-tools/bookmarks' },
 };
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';

@@ -398,7 +398,7 @@ export function RenovationCostCalculatorClient({
     if (!result) return;
     const url =
       typeof window !== 'undefined'
-        ? `${window.location.origin}/construction/renovation-cost-calculator?${buildShareParams(form)}`
+        ? `${window.location.origin}/web/construction/renovation-cost-calculator?${buildShareParams(form)}`
         : '';
     const text = `Indicative renovation cost: ${formatInr(result.estimatedTotal)} (range ${formatInr(result.rangeLow)}–${formatInr(result.rangeHigh)}). Not a quote.`;
     try {

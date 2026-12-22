@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Card, CardDescription, CardHeader, CardTitle } from '@varnarc/ui';
 
 export function BusinessCard({

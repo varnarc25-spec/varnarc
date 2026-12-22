@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 
 const LINKS = [
   { href: '/finance/rates', label: 'Published interest rates' },

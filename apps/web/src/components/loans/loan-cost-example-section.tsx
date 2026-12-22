@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { calculateEmi } from '@/lib/emi';
 
 /** Illustrative demo inputs — results always come from `calculateEmi`. */

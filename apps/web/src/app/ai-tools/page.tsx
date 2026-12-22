@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ModuleHubShell } from '@/components/hub/module-hub-shell';
 import { HubSectionHeader } from '@/components/hub/hub-section-header';
 import { HubIconGrid } from '@/components/hub/hub-icon-grid';
@@ -12,7 +12,7 @@ import { apiPublicFetch } from '@/services/api-client';
 export const metadata: Metadata = {
   title: 'AI Tools',
   description: 'Discover, compare, and review AI tools for writing, image, coding, and more.',
-  alternates: { canonical: '/ai-tools' },
+  alternates: { canonical: '/web/ai-tools' },
 };
 
 export const revalidate = 60;

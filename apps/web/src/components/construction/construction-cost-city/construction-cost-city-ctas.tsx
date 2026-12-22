@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { trackCityPageCalculator } from '@/lib/construction/analytics';
 import { cx } from '@/components/construction/styles';
 

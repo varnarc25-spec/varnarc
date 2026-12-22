@@ -7,6 +7,7 @@ import { buildSeoMetadata } from '@/lib/seo-metadata';
 import { CONSTRUCTION_PAGE_DEFAULTS, type ConstructionPageKey } from '@/lib/construction/seo-pages';
 import { constructionPath } from '@/lib/construction/routes';
 import { getPublicSiteUrlSync } from '@/lib/public-site-url';
+import { toWebPath } from '@/lib/web-path';
 
 const siteUrl = () => getPublicSiteUrlSync();
 
@@ -233,7 +234,7 @@ export function resolveConstructionIndexing(
   const canonicalPath = isConstructionCalculatorPath(pathname)
     ? constructionCalculatorCanonicalPath(pathname)
     : constructionCanonicalPath(pathname);
-  const canonicalUrl = `${siteUrl()}${canonicalPath}`;
+  const canonicalUrl = `${siteUrl()}${toWebPath(canonicalPath)}`;
 
   if (input.forceNoIndex || isConstructionPrivatePath(pathname)) {
     return {
@@ -365,7 +366,7 @@ export async function buildConstructionMetadata(
     robots: indexing.robots,
     alternates: {
       ...base.alternates,
-      canonical: indexing.canonicalPath,
+      canonical: toWebPath(indexing.canonicalPath),
     },
     openGraph: {
       ...base.openGraph,

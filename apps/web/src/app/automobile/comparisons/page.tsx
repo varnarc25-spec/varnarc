@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { fetchAutomobileComparisons } from '@/services/automobile';
@@ -7,7 +7,7 @@ import { fetchAutomobileComparisons } from '@/services/automobile';
 export const metadata: Metadata = {
   title: 'Vehicle Comparisons',
   description: 'Curated side-by-side comparisons of popular cars and SUVs.',
-  alternates: { canonical: '/automobile/comparisons' },
+  alternates: { canonical: '/web/automobile/comparisons' },
 };
 
 export const revalidate = 60;

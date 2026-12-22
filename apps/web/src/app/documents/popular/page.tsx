@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { PageShell } from '@/components/layout/page-shell';
 import { apiPublicFetch } from '@/services/api-client';
 
 export const metadata: Metadata = {
   title: 'Popular document templates',
   description: 'The document templates people download most often on Varnarc.',
-  alternates: { canonical: '/documents/popular' },
+  alternates: { canonical: '/web/documents/popular' },
 };
 
 export const revalidate = 60;

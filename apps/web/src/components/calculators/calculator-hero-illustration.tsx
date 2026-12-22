@@ -220,26 +220,22 @@ export function CalculatorHeroIllustration({
   slug,
   src,
   alt,
-  displayWidth,
 }: {
   slug: string;
   /** Uploaded illustration from admin (preferred over built-in SVG art). */
   src?: string | null;
   alt?: string | null;
-  displayWidth?: number | null;
 }) {
   const custom = (src?.trim() || calculatorIllustrationSrc(slug) || '').trim() || null;
   const type = illustrationTypeForCalculatorSlug(slug);
   if (custom) {
-    const width = Math.min(800, Math.max(120, displayWidth ?? 380));
     return (
       <img
         src={custom}
         alt={alt?.trim() || LABEL[type]}
         width={CALCULATOR_ILLUSTRATION_WIDTH}
         height={CALCULATOR_ILLUSTRATION_HEIGHT}
-        className="h-auto max-w-full object-contain"
-        style={{ width }}
+        className="h-auto w-full max-w-full object-contain"
       />
     );
   }

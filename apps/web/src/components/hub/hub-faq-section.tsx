@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ChevronDown } from 'lucide-react';
 
 export type HubFaqItem = {

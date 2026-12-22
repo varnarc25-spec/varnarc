@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ArrowRight } from 'lucide-react';
 import { formatDate } from '@/lib/format';
 import {

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, User, X } from 'lucide-react';
@@ -11,6 +11,7 @@ import { NotificationBell } from '@/components/notifications/notification-bell';
 import { AuthNavLink } from '@/components/auth-nav-link';
 import { HeaderAccount } from '@/components/header-account';
 import { splitPrimaryNav } from '@/lib/public-menu-links';
+import { fromWebPath } from '@/lib/web-path';
 
 function HeaderSearch({ className = '' }: { className?: string }) {
   return (
@@ -45,7 +46,7 @@ export function SiteHeader({
   /** Set from server via isAuth0Configured() — NEXT_PUBLIC_* is build-time only. */
   authConfigured?: boolean;
 }) {
-  const pathname = usePathname();
+  const pathname = fromWebPath(usePathname() || '/');
   const [open, setOpen] = useState(false);
   const items = navProp ?? [];
   const { primary, more } = splitPrimaryNav(items);

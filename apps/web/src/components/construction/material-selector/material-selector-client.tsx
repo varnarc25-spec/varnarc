@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalculatorShell } from '@/components/construction/calculator';
 import { ConstructionRelatedLinks } from '@/components/construction/construction-related-links';

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useState } from 'react';
 import { Button } from '@varnarc/ui';
 
@@ -122,7 +122,9 @@ export function ReadingHistoryList({
                 ) : (
                   <p className="font-medium text-[var(--varnarc-ink)]">{row.title}</p>
                 )}
-                <p className="mt-0.5 text-sm text-[var(--varnarc-subtle)]">{row.subtitle || row.entityType}</p>
+                <p className="mt-0.5 text-sm text-[var(--varnarc-subtle)]">
+                  {row.subtitle || row.entityType}
+                </p>
                 <time className="mt-1 block text-xs text-[var(--varnarc-subtle)]">
                   Last read {new Date(row.createdAt).toLocaleString()}
                 </time>

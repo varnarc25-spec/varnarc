@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { DirectoryVerticalGroup } from '@/lib/directory-hub';
 
 export function DirectoryExploreCategories({ groups }: { groups: DirectoryVerticalGroup[] }) {

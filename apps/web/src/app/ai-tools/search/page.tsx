@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { AiToolCard } from '@/components/ai-tools/ai-tool-card';
@@ -13,7 +13,7 @@ const searchCopy = aiCategoryCopy('search', 'Search');
 export const metadata: Metadata = {
   title: searchCopy.title,
   description: searchCopy.description,
-  alternates: { canonical: '/ai-tools/search' },
+  alternates: { canonical: '/web/ai-tools/search' },
   robots: { index: true, follow: true },
 };
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { notFound } from 'next/navigation';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { ConstructionSeo } from '@/components/construction/construction-seo';
@@ -35,14 +35,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         data.seoDescription ||
         data.description ||
         `${data.title} construction checklist on Varnarc. Planning aid — not a compliance certificate.`,
-      alternates: { canonical: `/construction/checklists/${slug}` },
+      alternates: { canonical: `/web/construction/checklists/${slug}` },
       robots: { index: true, follow: true },
     };
   } catch {
     return {
       title: 'Checklist',
       robots: { index: false },
-      alternates: { canonical: `/construction/checklists/${slug}` },
+      alternates: { canonical: `/web/construction/checklists/${slug}` },
     };
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { redirect } from 'next/navigation';
 import { ContentLayout } from '@/components/layout/content-layout';
 import {
@@ -13,7 +13,7 @@ import { cx } from '@/components/construction/styles';
 export const metadata: Metadata = {
   title: 'Saved Construction Calculations | Varnarc',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/construction/saved-calculations' },
+  alternates: { canonical: '/web/construction/saved-calculations' },
 };
 
 export default async function ConstructionSavedCalculationsPage() {

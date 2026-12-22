@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { redirect } from 'next/navigation';
 import { PageShell } from '@/components/layout/page-shell';
 import { AccountNav } from '@/components/account-nav';
@@ -11,7 +11,7 @@ import { isFeatureEnabled } from '@/lib/feature-flags';
 export const metadata: Metadata = {
   title: 'Membership',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/membership' },
+  alternates: { canonical: '/web/membership' },
 };
 
 type Membership = {

@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: guide.seoTitle,
       description: guide.seoDescription,
-      alternates: { canonical: `/construction/materials/${guide.slug}` },
+      alternates: { canonical: `/web/construction/materials/${guide.slug}` },
     };
   }
   try {
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       image: data.imageUrl,
     });
   } catch {
-    return { title: 'Material', alternates: { canonical: `/construction/materials/${id}` } };
+    return { title: 'Material', alternates: { canonical: `/web/construction/materials/${id}` } };
   }
 }
 

@@ -8,6 +8,7 @@ import {
 } from '@/features/calculators/calculator-related-articles';
 import { CalculatorWorkspace } from '@/features/calculators/calculator-workspace';
 import { CalculatorHeroIllustration } from '@/components/calculators/calculator-hero-illustration';
+import { illustrationWidthPercent } from '@/lib/calculator-illustrations';
 import { BookmarkButton } from '@/components/bookmark-button';
 import { AUTOMOBILE_CALCULATOR_FAQS } from '@/lib/automobile/calculator-faqs';
 import {
@@ -27,8 +28,9 @@ import {
   parseCalculatorParams,
 } from '@/lib/calculator-query';
 import { loansHubPath } from '@/lib/finance-routes';
+import { toWebPath } from '@/lib/web-path';
 import { isLoanHubCategorySlug } from '@/lib/loan-hub-categories';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import {
   SolarCalculatorClient,
   type SolarPublishedRef,
@@ -128,7 +130,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     });
     return {
       ...metadata,
-      alternates: { ...metadata.alternates, canonical },
+      alternates: {
+        ...metadata.alternates,
+        canonical: metadata.alternates?.canonical ?? canonical,
+      },
       robots: filtered
         ? { index: false, follow: true }
         : (metadata.robots ?? { index: true, follow: true }),
@@ -136,7 +141,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   } catch {
     return {
       title: titleFromSlug(slug),
-      alternates: { canonical },
+      alternates: { canonical: toWebPath(canonical) },
       robots: filtered ? { index: false, follow: true } : { index: true, follow: true },
     };
   }
@@ -238,15 +243,13 @@ export default async function CalculatorDetailPage({ params, searchParams }: Pro
       <PageShell
         title="Solar Savings Calculator India"
         description="Calculate how much you could save with rooftop solar panels in India. Estimate installation costs, monthly electricity savings, eligible government subsidies, and payback period using your location and electricity consumption."
+        illustrationPercent={illustrationWidthPercent(calc?.settings?.illustrationDisplay?.width)}
         illustration={
-          <div className="mx-auto w-full sm:mx-0 sm:w-[500px] sm:min-w-[500px] [&_img]:w-full [&_svg]:w-full [&_svg]:max-w-none">
-            <CalculatorHeroIllustration
-              slug={slug}
-              src={calc?.illustrationUrl}
-              alt={calc?.illustrationAlt || 'Solar savings illustration'}
-              displayWidth={Math.max(500, calc?.settings?.illustrationDisplay?.width ?? 500)}
-            />
-          </div>
+          <CalculatorHeroIllustration
+            slug={slug}
+            src={calc?.illustrationUrl}
+            alt={calc?.illustrationAlt || 'Solar savings illustration'}
+          />
         }
         heroExtra={
           <ul className="mt-4 flex flex-wrap gap-2 text-xs text-slate-600">
@@ -329,12 +332,12 @@ export default async function CalculatorDetailPage({ params, searchParams }: Pro
       description={
         description ?? 'Interactive calculator powered by the Varnarc Calculator Engine.'
       }
+      illustrationPercent={illustrationWidthPercent(calc?.settings?.illustrationDisplay?.width)}
       illustration={
         <CalculatorHeroIllustration
           slug={slug}
           src={calc?.illustrationUrl}
           alt={calc?.illustrationAlt}
-          displayWidth={calc?.settings?.illustrationDisplay?.width}
         />
       }
       breadcrumbs={[

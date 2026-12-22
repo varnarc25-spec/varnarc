@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { PageShell } from '@/components/layout/page-shell';
 import { ComparisonViewTracker } from '@/components/comparison/comparison-view-tracker';
 import { DataTable } from '@/components/shared/data-table';

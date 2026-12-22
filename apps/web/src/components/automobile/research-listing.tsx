@@ -1,13 +1,10 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { AutomobileSeo } from '@/components/automobile/automobile-seo';
 import { AutomobileVehicleCard, RelatedCalculators } from '@/components/automobile/vehicle-card';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { automobileHubBreadcrumbs, buildAutomobilePageMetadata } from '@/lib/automobile/seo';
-import {
-  AUTOMOBILE_PAGE_DEFAULTS,
-  type AutomobilePageKey,
-} from '@/lib/automobile/seo-pages';
+import { AUTOMOBILE_PAGE_DEFAULTS, type AutomobilePageKey } from '@/lib/automobile/seo-pages';
 import { AUTOMOBILE_CALCULATOR_LINKS, fetchAutomobileVehicles } from '@/services/automobile';
 
 export function automobileResearchMetadata(pageKey: AutomobilePageKey) {
@@ -57,10 +54,15 @@ export async function AutomobileResearchListing({
           </div>
         ) : (
           <EmptyState
-            title={pageKey === 'safety' ? 'No published safety ratings yet' : 'No vehicles published yet'}
+            title={
+              pageKey === 'safety' ? 'No published safety ratings yet' : 'No vehicles published yet'
+            }
             message="We only show ratings and prices that exist on vehicle records."
             action={
-              <Link href="/automobile/vehicles" className="text-sm font-medium text-[#ea580c] hover:underline">
+              <Link
+                href="/automobile/vehicles"
+                className="text-sm font-medium text-[#ea580c] hover:underline"
+              >
                 Browse vehicles →
               </Link>
             }

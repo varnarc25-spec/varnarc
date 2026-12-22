@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import ReactMarkdown from 'react-markdown';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { GoToTopButton } from '@/components/legal/go-to-top-button';

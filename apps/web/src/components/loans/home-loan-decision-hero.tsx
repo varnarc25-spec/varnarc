@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { CmsMediaImage, CmsMediaPreload } from '@/components/cms/cms-media-image';
 import {

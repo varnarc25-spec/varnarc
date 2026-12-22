@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ConstructionSection } from '@/components/construction/construction-section';
 import { cx } from '@/components/construction/styles';
 import { PHASE2_HUB_TOOLS } from '@/lib/construction/landing';

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'Start a construction project with a guided wizard — name, location, type, size, quality and optional budget.',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/construction/project/new' },
+  alternates: { canonical: '/web/construction/project/new' },
 };
 
 export default async function CreateConstructionProjectPage() {

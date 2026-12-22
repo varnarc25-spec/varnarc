@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ArrowRight, BookOpenCheck, Info, ShieldCheck } from 'lucide-react';
 import { trackAnalyticsEvent } from '@/lib/analytics-client';
 

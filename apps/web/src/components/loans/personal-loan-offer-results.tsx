@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { FinanceLoan } from '@/services/finance';
 import type { CursorMeta } from '@/services/api-client';
 import { CmsMediaImage } from '@/components/cms/cms-media-image';

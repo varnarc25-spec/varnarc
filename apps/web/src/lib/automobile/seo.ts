@@ -6,6 +6,7 @@ import {
 import { buildSeoMetadata } from '@/lib/seo-metadata';
 import { AUTOMOBILE_PAGE_DEFAULTS, type AutomobilePageKey } from '@/lib/automobile/seo-pages';
 import { getPublicSiteUrlSync } from '@/lib/public-site-url';
+import { toWebPath } from '@/lib/web-path';
 import { RESALE_SHARE_QUERY_KEYS } from '@varnarc/validation';
 
 const siteUrl = () => getPublicSiteUrlSync();
@@ -125,7 +126,7 @@ export function resolveAutomobileIndexing(
   const pathname = input.pathname.startsWith('/') ? input.pathname : `/${input.pathname}`;
   const sp = toSearchParams(input.searchParams);
   const canonicalPath = automobileCanonicalPath(pathname);
-  const canonicalUrl = `${siteUrl()}${canonicalPath}`;
+  const canonicalUrl = `${siteUrl()}${toWebPath(canonicalPath)}`;
 
   if (input.forceNoIndex) {
     return {
@@ -237,7 +238,7 @@ export async function buildAutomobileMetadata(
     robots: indexing.robots,
     alternates: {
       ...base.alternates,
-      canonical: indexing.canonicalPath,
+      canonical: toWebPath(indexing.canonicalPath),
     },
     openGraph: {
       ...base.openGraph,

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { cn, cx } from '@/components/construction/styles';
@@ -114,7 +114,7 @@ export function CurrentConstructionProjectSummary({
         error?: { message?: string };
       };
       if (res.status === 401) {
-        window.location.href = `/auth/login?returnTo=${encodeURIComponent('/construction')}`;
+        window.location.href = `/auth/login?returnTo=${encodeURIComponent('/web/construction')}`;
         return;
       }
       if (!res.ok || !json.data?.id) {

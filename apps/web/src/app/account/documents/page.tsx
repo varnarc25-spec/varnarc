@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { redirect } from 'next/navigation';
 import { PageShell } from '@/components/layout/page-shell';
 import { auth0 } from '@/lib/auth0';

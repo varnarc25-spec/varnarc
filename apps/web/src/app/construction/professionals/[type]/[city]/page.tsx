@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { Metadata } from 'next';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { ConstructionSeo } from '@/components/construction/construction-seo';
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${landing.type.pluralLabel} in ${landing.city.name} | Varnarc`,
     description: `Browse ${landing.sampleSize} ${landing.type.label.toLowerCase()} listings in ${landing.city.name}. Not ranked as best — sponsored placements are labelled. Verified is not a professional certification.`,
-    alternates: { canonical: landing.canonicalPath },
+    alternates: { canonical: `/web${landing.canonicalPath}` },
   };
 }
 

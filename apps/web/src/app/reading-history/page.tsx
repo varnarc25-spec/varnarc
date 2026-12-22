@@ -10,7 +10,7 @@ import { getApiAccessToken } from '@/lib/api';
 export const metadata: Metadata = {
   title: 'Reading History',
   robots: { index: false, follow: false },
-  alternates: { canonical: '/reading-history' },
+  alternates: { canonical: '/web/reading-history' },
 };
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';

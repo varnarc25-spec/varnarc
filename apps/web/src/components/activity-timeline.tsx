@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 
 const LABELS: Record<string, string> = {
   'bookmark.created': 'Saved a bookmark',
@@ -34,7 +34,9 @@ export function ActivityTimeline({ items }: { items: ActivityItem[] }) {
       {items.map((row) => (
         <li key={row.id} className="relative pb-8 last:pb-0">
           <span className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--varnarc-surface)] bg-[#f97316]" />
-          <p className="font-medium text-[var(--varnarc-ink)]">{formatActivityType(row.activityType)}</p>
+          <p className="font-medium text-[var(--varnarc-ink)]">
+            {formatActivityType(row.activityType)}
+          </p>
           {row.title ? (
             row.href ? (
               <Link href={row.href} className="mt-0.5 block text-sm text-[#f97316] hover:underline">

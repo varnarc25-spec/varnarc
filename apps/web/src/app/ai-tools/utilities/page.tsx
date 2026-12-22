@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { AiUtilitiesPanel } from '@/components/ai-tools/ai-utilities-panel';
 import { aiCategoryCopy } from '@/lib/editorial-copy';
@@ -9,7 +9,7 @@ const utilitiesCopy = aiCategoryCopy('utilities', 'Utilities');
 export const metadata: Metadata = {
   title: utilitiesCopy.title,
   description: utilitiesCopy.description,
-  alternates: { canonical: '/ai-tools/utilities' },
+  alternates: { canonical: '/web/ai-tools/utilities' },
   robots: { index: true, follow: true },
 };
 

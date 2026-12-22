@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { DirectoryMapView } from '@/components/directory/directory-map-view';
 import { DirectorySearchForm } from '@/components/directory/directory-widgets';
@@ -8,7 +8,7 @@ import { apiPublicFetch } from '@/services/api-client';
 export const metadata: Metadata = {
   title: 'Directory Map',
   description: 'Explore businesses on an interactive map.',
-  alternates: { canonical: '/directory/map' },
+  alternates: { canonical: '/web/directory/map' },
 };
 
 export const revalidate = 60;
@@ -60,7 +60,11 @@ export default async function DirectoryMapPage({ searchParams }: Props) {
         </Link>
       </div>
 
-      <DirectorySearchForm initialCity={params.city} initialCategory={params.category} action="/directory/map" />
+      <DirectorySearchForm
+        initialCity={params.city}
+        initialCategory={params.category}
+        action="/directory/map"
+      />
 
       <DirectoryMapView markers={items} />
     </ContentLayout>

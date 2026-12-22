@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useId, useMemo, useState, useEffect } from 'react';
 import { formatInr } from '@/components/loans/loan-format';
 import { useCarLoanDecision } from '@/components/loans/car-loan-decision-context';

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Public site pages, including the homepage, now live under `/web`. `/` redirects to `/web`, and older unprefixed page URLs redirect to `/web/...`. API and Auth0 routes stay at `/api` and `/auth`.
+
 ### Added
 
 - Documents, forms, and templates: public catalog, live generators, PDF and Word download, and admin template management.

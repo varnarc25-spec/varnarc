@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { PageShell } from '@/components/layout/page-shell';
 import { apiPublicFetch } from '@/services/api-client';
 
 export const metadata: Metadata = {
   title: 'Search documents',
   robots: { index: false, follow: true },
-  alternates: { canonical: '/documents/search' },
+  alternates: { canonical: '/web/documents/search' },
 };
 
 type Result = {

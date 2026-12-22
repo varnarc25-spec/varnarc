@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { IntentCalcLanding } from '@varnarc/validation';
 import { ConstructionFAQ } from '@/components/construction/construction-faq';
 import { IntentCalcInteractive } from '@/components/construction/intent-calc/intent-calc-interactive';

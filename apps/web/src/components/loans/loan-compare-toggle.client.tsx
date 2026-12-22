@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { LOAN_COMPARE_MAX, canAddToCompare, toggleCompareSelection } from '@/lib/loan-catalog';
 import { financeCompareLoansPath } from '@/lib/finance-routes';
 

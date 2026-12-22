@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ArrowRight } from 'lucide-react';
 import { AdBanner } from '@/components/business/ad-banner';
 import { DirectoryBrowseResults } from '@/components/directory/directory-browse-results';
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title: 'Find Local Businesses & Service Providers | Varnarc',
   description:
     'Find local architects, contractors, solar installers, automobile service providers and other businesses by service and location on Varnarc.',
-  alternates: { canonical: '/directory' },
+  alternates: { canonical: '/web/directory' },
 };
 
 export const revalidate = 60;

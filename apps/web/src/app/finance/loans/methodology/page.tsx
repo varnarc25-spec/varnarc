@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { LOAN_METHODOLOGY_SECTIONS } from '@/lib/loan-methodology-content';
 import { buildFinancePageMetadata, getFinancePageContent } from '@/lib/finance-page-seo';

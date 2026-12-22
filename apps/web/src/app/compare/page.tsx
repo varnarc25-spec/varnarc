@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import {
   ArrowRight,
   BadgeCheck,
@@ -52,7 +52,7 @@ export async function generateMetadata({
   return {
     title: COMPARE_HUB_TITLE,
     description: COMPARE_HUB_DESCRIPTION,
-    alternates: { canonical: '/compare' },
+    alternates: { canonical: '/web/compare' },
     robots: { index: indexable, follow: true },
     openGraph: {
       title: COMPARE_HUB_TITLE,

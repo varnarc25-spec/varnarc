@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Button } from '@varnarc/ui';
 
 export function AutomobileCompareTray({ ids, onClear }: { ids: string[]; onClear: () => void }) {

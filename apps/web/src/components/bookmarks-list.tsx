@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useMemo, useState } from 'react';
 import { Button } from '@varnarc/ui';
 
@@ -80,36 +80,39 @@ export function BookmarksList({ initialItems }: { initialItems: BookmarkItem[] }
           ))}
         </div>
       ) : null}
-    <ul className="divide-y divide-[var(--varnarc-border)] rounded-lg border border-[var(--varnarc-border)]">
-      {filtered.map((row) => (
-        <li key={row.id} className="flex items-start justify-between gap-4 p-4">
-          <div className="min-w-0">
-            {row.href ? (
-              <Link href={row.href} className="font-medium text-[var(--varnarc-ink)] hover:text-[#f97316]">
-                {row.title}
-              </Link>
-            ) : (
-              <p className="font-medium text-[var(--varnarc-ink)]">{row.title}</p>
-            )}
-            <p className="mt-0.5 text-sm text-[var(--varnarc-subtle)]">
-              {row.subtitle || row.entityType}
-              {row.collectionName ? ` · ${row.collectionName}` : ''}
-            </p>
-            <time className="mt-1 block text-xs text-[var(--varnarc-subtle)]">
-              {new Date(row.createdAt).toLocaleDateString()}
-            </time>
-          </div>
-          <Button
-            type="button"
-            variant="ghost"
-            disabled={removing === row.id}
-            onClick={() => void remove(row.id)}
-          >
-            Remove
-          </Button>
-        </li>
-      ))}
-    </ul>
+      <ul className="divide-y divide-[var(--varnarc-border)] rounded-lg border border-[var(--varnarc-border)]">
+        {filtered.map((row) => (
+          <li key={row.id} className="flex items-start justify-between gap-4 p-4">
+            <div className="min-w-0">
+              {row.href ? (
+                <Link
+                  href={row.href}
+                  className="font-medium text-[var(--varnarc-ink)] hover:text-[#f97316]"
+                >
+                  {row.title}
+                </Link>
+              ) : (
+                <p className="font-medium text-[var(--varnarc-ink)]">{row.title}</p>
+              )}
+              <p className="mt-0.5 text-sm text-[var(--varnarc-subtle)]">
+                {row.subtitle || row.entityType}
+                {row.collectionName ? ` · ${row.collectionName}` : ''}
+              </p>
+              <time className="mt-1 block text-xs text-[var(--varnarc-subtle)]">
+                {new Date(row.createdAt).toLocaleDateString()}
+              </time>
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              disabled={removing === row.id}
+              onClick={() => void remove(row.id)}
+            >
+              Remove
+            </Button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

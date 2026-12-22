@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   analyseConstructionCostOptimization,
@@ -229,7 +229,7 @@ export function CostOptimizationClient({
   function openComparison() {
     if (!applied) return;
     const encoded = encodeScenarioSharePayload(applied.comparisonScenarios);
-    window.location.href = `/construction/scenario-compare?s=${encoded}`;
+    window.location.href = `/web/construction/scenario-compare?s=${encoded}`;
   }
 
   const formNode = (

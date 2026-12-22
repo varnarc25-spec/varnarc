@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cx, cn } from '@/components/construction/styles';
@@ -127,7 +127,7 @@ export function ProjectWizardClient({ isAuthenticated }: { isAuthenticated: bool
 
     if (!isAuthenticated) {
       saveProjectWizardDraft(draft);
-      window.location.href = `/auth/login?returnTo=${encodeURIComponent('/construction/project/new')}`;
+      window.location.href = `/auth/login?returnTo=${encodeURIComponent('/web/construction/project/new')}`;
       return;
     }
 
@@ -193,7 +193,7 @@ export function ProjectWizardClient({ isAuthenticated }: { isAuthenticated: bool
 
       if (res.status === 401) {
         saveProjectWizardDraft(draft);
-        window.location.href = `/auth/login?returnTo=${encodeURIComponent('/construction/project/new')}`;
+        window.location.href = `/auth/login?returnTo=${encodeURIComponent('/web/construction/project/new')}`;
         return;
       }
       if (!res.ok || !json.data?.id) {

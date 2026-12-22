@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/layout/page-shell';
-import { CodeBlock, DeveloperDocSection, DeveloperPortalNav } from '@/components/developers/developer-portal-nav';
+import {
+  CodeBlock,
+  DeveloperDocSection,
+  DeveloperPortalNav,
+} from '@/components/developers/developer-portal-nav';
 
 export const metadata: Metadata = {
   title: 'API Getting Started',
   description: 'Get started with the Varnarc Platform REST API.',
-  alternates: { canonical: '/developers/docs' },
+  alternates: { canonical: '/web/developers/docs' },
 };
 
 export default function DeveloperDocsPage() {
@@ -39,7 +43,11 @@ export default function DeveloperDocsPage() {
     "requestId": "req_..."
   }
 }`}</CodeBlock>
-          <p>Errors return <code className="rounded bg-slate-100 px-1">success: false</code> with an <code className="rounded bg-slate-100 px-1">error.code</code> and <code className="rounded bg-slate-100 px-1">error.message</code>.</p>
+          <p>
+            Errors return <code className="rounded bg-slate-100 px-1">success: false</code> with an{' '}
+            <code className="rounded bg-slate-100 px-1">error.code</code> and{' '}
+            <code className="rounded bg-slate-100 px-1">error.message</code>.
+          </p>
         </DeveloperDocSection>
 
         <DeveloperDocSection title="Health checks">
@@ -54,17 +62,20 @@ curl ${apiBase}/health`}</CodeBlock>
 
         <DeveloperDocSection title="Pagination">
           <p>
-            List endpoints support cursor pagination via <code className="rounded bg-slate-100 px-1">cursor</code> and{' '}
+            List endpoints support cursor pagination via{' '}
+            <code className="rounded bg-slate-100 px-1">cursor</code> and{' '}
             <code className="rounded bg-slate-100 px-1">limit</code> query parameters. The response{' '}
-            <code className="rounded bg-slate-100 px-1">meta</code> object includes <code className="rounded bg-slate-100 px-1">nextCursor</code> and{' '}
+            <code className="rounded bg-slate-100 px-1">meta</code> object includes{' '}
+            <code className="rounded bg-slate-100 px-1">nextCursor</code> and{' '}
             <code className="rounded bg-slate-100 px-1">hasMore</code>.
           </p>
         </DeveloperDocSection>
 
         <DeveloperDocSection title="Rate limits">
           <p>
-            The platform applies a global limit of 120 requests per 60 seconds per client. When exceeded, the API
-            returns HTTP 429. Contact your account administrator for higher limits on partner integrations.
+            The platform applies a global limit of 120 requests per 60 seconds per client. When
+            exceeded, the API returns HTTP 429. Contact your account administrator for higher limits
+            on partner integrations.
           </p>
         </DeveloperDocSection>
       </div>

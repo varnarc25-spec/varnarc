@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { PageShell } from '@/components/layout/page-shell';
 import { FinanceProductCard } from '@/components/finance/finance-product-card';
 import { RelatedArticles } from '@/components/finance/related-articles';
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       image: data.logoUrl,
     });
   } catch {
-    return { title: 'Bank', alternates: { canonical: `/finance/banks/${slug}` } };
+    return { title: 'Bank', alternates: { canonical: `/web/finance/banks/${slug}` } };
   }
 }
 

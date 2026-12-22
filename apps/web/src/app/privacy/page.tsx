@@ -10,7 +10,7 @@ import { fetchPageBySlug } from '@/services/content';
 const fallbackMetadata: Metadata = {
   title: 'Privacy Policy',
   description: legalContent.privacy.description,
-  alternates: { canonical: '/privacy' },
+  alternates: { canonical: '/web/privacy' },
 };
 
 function normalizePrivacyContent(content: string) {
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
       entityType: 'page',
       entityId: data.id,
       path: '/privacy',
-      canonicalUrl: '/privacy',
+      canonicalUrl: '/web/privacy',
       title: data.seo?.title || data.title,
       description: data.seo?.description || legalContent.privacy.description,
     });

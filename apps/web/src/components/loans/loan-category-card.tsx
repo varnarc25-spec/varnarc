@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { FinanceCategory } from '@/services/finance';
 import { HubIcon } from '@/components/hub/hub-icons';
 import { LoanIllustrationFrame } from '@/components/loans/loan-illustration-frame';

@@ -1,7 +1,7 @@
 'use client';
 
 import { memo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ArrowRight, CarFront, Fuel, Settings2, Users } from 'lucide-react';
 import type { AutomobileModelSummary } from '@/services/automobile';
 import {

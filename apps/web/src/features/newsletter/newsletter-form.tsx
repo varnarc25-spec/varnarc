@@ -154,7 +154,7 @@ export function NewsletterForm({
         ) : (
           <p className="text-xs text-slate-500">
             Product updates and guides.{' '}
-            <a href="/newsletter" className="underline hover:text-slate-300">
+            <a href="/web/newsletter" className="underline hover:text-slate-300">
               Manage
             </a>
           </p>

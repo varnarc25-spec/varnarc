@@ -1,9 +1,10 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { notFound } from 'next/navigation';
 import { AutomobileSeo } from '@/components/automobile/automobile-seo';
 import { CalculatorHeroIllustration } from '@/components/calculators/calculator-hero-illustration';
 import { PageShell } from '@/components/layout/page-shell';
+import { illustrationWidthPercent } from '@/lib/calculator-illustrations';
 import { CalculatorRunner } from '@/features/calculators/calculator-runner';
 import { CalculatorWorkspace } from '@/features/calculators/calculator-workspace';
 import { automobileHubBreadcrumbs, buildAutomobilePageMetadata } from '@/lib/automobile/seo';
@@ -124,12 +125,12 @@ export default async function AutomobileCalculatorLandingPage({ params, searchPa
       <PageShell
         title={defaults.h1}
         description={defaults.description}
+        illustrationPercent={illustrationWidthPercent(calc?.settings?.illustrationDisplay?.width)}
         illustration={
           <CalculatorHeroIllustration
             slug={slug}
             src={calc?.illustrationUrl}
             alt={calc?.illustrationAlt}
-            displayWidth={calc?.settings?.illustrationDisplay?.width}
           />
         }
         breadcrumbs={[

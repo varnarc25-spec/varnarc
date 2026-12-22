@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/layout/page-shell';
-import { CodeBlock, DeveloperDocSection, DeveloperPortalNav } from '@/components/developers/developer-portal-nav';
+import {
+  CodeBlock,
+  DeveloperDocSection,
+  DeveloperPortalNav,
+} from '@/components/developers/developer-portal-nav';
 
 export const metadata: Metadata = {
   title: 'TypeScript SDK',
   description: 'Official @varnarc/sdk client for the Varnarc Platform API.',
-  alternates: { canonical: '/developers/docs/sdk' },
+  alternates: { canonical: '/web/developers/docs/sdk' },
 };
 
 export default function DeveloperSdkPage() {
@@ -27,8 +31,9 @@ export default function DeveloperSdkPage() {
         <DeveloperDocSection title="Install">
           <CodeBlock>pnpm add @varnarc/sdk</CodeBlock>
           <p className="text-xs text-slate-500">
-            In the Varnarc monorepo, the package lives at <code className="rounded bg-slate-100 px-1">packages/sdk</code>{' '}
-            and is consumed via <code className="rounded bg-slate-100 px-1">workspace:*</code>.
+            In the Varnarc monorepo, the package lives at{' '}
+            <code className="rounded bg-slate-100 px-1">packages/sdk</code> and is consumed via{' '}
+            <code className="rounded bg-slate-100 px-1">workspace:*</code>.
           </p>
         </DeveloperDocSection>
 
@@ -76,8 +81,8 @@ try {
           <p>
             The SDK re-exports <code className="rounded bg-slate-100 px-1">API_VERSION</code> and{' '}
             <code className="rounded bg-slate-100 px-1">WEBHOOK_EVENTS</code> from{' '}
-            <code className="rounded bg-slate-100 px-1">@varnarc/validation</code> for shared constants across your
-            integration.
+            <code className="rounded bg-slate-100 px-1">@varnarc/validation</code> for shared
+            constants across your integration.
           </p>
         </DeveloperDocSection>
       </div>

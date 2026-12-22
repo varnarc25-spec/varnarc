@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { RelatedCalculators } from '@/components/automobile/vehicle-card';
@@ -8,7 +8,7 @@ import { AUTOMOBILE_CALCULATOR_LINKS, fetchAutomobileMaintenance } from '@/servi
 export const metadata: Metadata = {
   title: 'Vehicle Maintenance',
   description: 'Service intervals and estimated maintenance costs by vehicle.',
-  alternates: { canonical: '/automobile/maintenance' },
+  alternates: { canonical: '/web/automobile/maintenance' },
 };
 
 export const revalidate = 60;
@@ -34,7 +34,10 @@ export default async function AutomobileMaintenancePage({ searchParams }: Props)
       {params.vehicleId ? (
         <p className="mb-4 text-sm text-slate-600">
           Showing schedules for selected vehicle.{' '}
-          <Link href="/automobile/maintenance" className="font-medium text-[#ea580c] hover:underline">
+          <Link
+            href="/automobile/maintenance"
+            className="font-medium text-[#ea580c] hover:underline"
+          >
             Clear filter
           </Link>
         </p>

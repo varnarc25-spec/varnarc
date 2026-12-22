@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { ConstructionCostCityLanding } from '@varnarc/validation';
 import { ConstructionFAQ } from '@/components/construction/construction-faq';
 import { ConstructionCostCityCtas } from '@/components/construction/construction-cost-city/construction-cost-city-ctas';

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { CmsMediaImage } from '@/components/cms/cms-media-image';
 import { useLapDecision } from '@/components/loans/loan-against-property-decision-context';
 import {

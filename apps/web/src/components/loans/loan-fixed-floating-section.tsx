@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Anchor, Waves } from 'lucide-react';
 
 export function LoanFixedFloatingSection() {

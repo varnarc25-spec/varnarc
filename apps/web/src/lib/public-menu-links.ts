@@ -13,7 +13,8 @@ export type PublicMenuLink = { label: string; href: string };
 export function canonicalPublicHref(href: string): string {
   try {
     const url = href.startsWith('http://') || href.startsWith('https://') ? new URL(href) : null;
-    const path = (url ? url.pathname : (href.split('?')[0] ?? href)).replace(/\/+$/, '') || '/';
+    const raw = (url ? url.pathname : (href.split('?')[0] ?? href)).replace(/\/+$/, '') || '/';
+    const path = raw.startsWith('/web/') ? raw.slice(4) || '/' : raw === '/web' ? '/' : raw;
     if (path === '/blog') {
       return '/articles';
     }
@@ -29,7 +30,8 @@ export function canonicalPublicHref(href: string): string {
 export function publicMenuPath(href: string): string {
   try {
     const url = href.startsWith('http://') || href.startsWith('https://') ? new URL(href) : null;
-    return (url ? url.pathname : (href.split('?')[0] ?? href)).replace(/\/+$/, '') || '/';
+    const raw = (url ? url.pathname : (href.split('?')[0] ?? href)).replace(/\/+$/, '') || '/';
+    return raw.startsWith('/web/') ? raw.slice(4) || '/' : raw === '/web' ? '/' : raw;
   } catch {
     return href;
   }

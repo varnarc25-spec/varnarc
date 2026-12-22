@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       }),
     });
   } catch {
-    return { title: 'Credit Card', alternates: { canonical: `/finance/credit-cards/${id}` } };
+    return { title: 'Credit Card', alternates: { canonical: `/web/finance/credit-cards/${id}` } };
   }
 }
 

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Card, CardDescription, CardHeader, CardTitle, Badge } from '@varnarc/ui';
 
 export function ReviewCard({

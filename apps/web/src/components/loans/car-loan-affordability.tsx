@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { formatInr } from '@/components/loans/loan-format';
 import { useCarLoanDecision } from '@/components/loans/car-loan-decision-context';
 import { CAR_LOAN_TENURE_YEARS, estimateCarAffordability } from '@/lib/car-loan-page';

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { cn, cx } from '@/components/construction/styles';
 
 /** Primary result display — large readable numbers. */

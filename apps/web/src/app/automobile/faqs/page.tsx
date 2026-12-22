@@ -6,7 +6,7 @@ import { fetchAutomobileFaqs } from '@/services/automobile';
 export const metadata: Metadata = {
   title: 'Automobile FAQs',
   description: 'Frequently asked questions about vehicles, ownership costs, and buying.',
-  alternates: { canonical: '/automobile/faqs' },
+  alternates: { canonical: '/web/automobile/faqs' },
 };
 
 export const revalidate = 60;
@@ -37,7 +37,10 @@ export default async function AutomobileFaqsPage() {
       ]}
     >
       {jsonLd ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       ) : null}
 
       {data.length ? (
@@ -58,7 +61,10 @@ export default async function AutomobileFaqsPage() {
           ))}
         </div>
       ) : (
-        <EmptyState title="No FAQs yet" message="Automobile FAQs will appear here once published." />
+        <EmptyState
+          title="No FAQs yet"
+          message="Automobile FAQs will appear here once published."
+        />
       )}
     </ContentLayout>
   );

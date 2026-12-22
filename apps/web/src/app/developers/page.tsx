@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { PageShell } from '@/components/layout/page-shell';
-import { CodeBlock, DeveloperDocSection, DeveloperPortalNav } from '@/components/developers/developer-portal-nav';
+import {
+  CodeBlock,
+  DeveloperDocSection,
+  DeveloperPortalNav,
+} from '@/components/developers/developer-portal-nav';
 import { apiPublicFetch } from '@/services/api-client';
 
 export const metadata: Metadata = {
   title: 'Developer Portal',
   description: 'Varnarc Platform API documentation, SDK, and integration guides.',
-  alternates: { canonical: '/developers' },
+  alternates: { canonical: '/web/developers' },
 };
 
 type DeveloperInfo = {
@@ -55,9 +59,10 @@ export default async function DevelopersPage() {
         <div className="lg:col-span-2 space-y-8">
           <DeveloperDocSection title="Quick start">
             <p>
-              The Varnarc API is versioned under <code className="rounded bg-slate-100 px-1">/api/v1</code>.
-              Most read endpoints are public. Use the interactive Swagger UI to explore routes, or install the
-              official TypeScript SDK for typed access.
+              The Varnarc API is versioned under{' '}
+              <code className="rounded bg-slate-100 px-1">/api/v1</code>. Most read endpoints are
+              public. Use the interactive Swagger UI to explore routes, or install the official
+              TypeScript SDK for typed access.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -108,17 +113,11 @@ const results = await client.search({ q: 'home loan emi' });`}</CodeBlock>
         </div>
 
         <aside className="space-y-4">
-          <StatusCard
-            label="API version"
-            value={info?.version ?? '1.0.0'}
-          />
+          <StatusCard label="API version" value={info?.version ?? '1.0.0'} />
           <StatusCard label="Runtime" value={status?.status ?? 'unknown'} />
           <StatusCard label="Database" value={status?.database ?? '—'} />
           <StatusCard label="Cache" value={status?.cache ?? '—'} />
-          <StatusCard
-            label="Requests (24h)"
-            value={status ? String(status.last24h.total) : '—'}
-          />
+          <StatusCard label="Requests (24h)" value={status ? String(status.last24h.total) : '—'} />
           <StatusCard
             label="Rate limit"
             value={

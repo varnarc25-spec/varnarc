@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { ContextualLink } from '@/lib/loan-contextual-links';
 import {
   BUSINESS_LOAN_RELATED_CALCULATORS,

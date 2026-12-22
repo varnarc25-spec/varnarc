@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { NewsletterForm } from '@/features/newsletter/newsletter-form';
 import { SocialIcon, getSocialBrandColor } from '@/components/social-icon';
 import { quickTools } from '@/features/home/static-data';

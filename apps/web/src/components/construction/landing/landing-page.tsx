@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ConstructionQuickEstimator } from '@/components/construction/landing/quick-estimator-lazy';
 import { Suspense } from 'react';
 import { HubDisclaimer } from '@/components/hub/hub-disclaimer';

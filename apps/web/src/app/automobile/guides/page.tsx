@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { RelatedCalculators } from '@/components/automobile/vehicle-card';
@@ -8,7 +8,7 @@ import { AUTOMOBILE_CALCULATOR_LINKS, fetchAutomobileGuides } from '@/services/a
 export const metadata: Metadata = {
   title: 'Automobile Guides',
   description: 'Buying guides, ownership tips, and how-tos for cars and two-wheelers.',
-  alternates: { canonical: '/automobile/guides' },
+  alternates: { canonical: '/web/automobile/guides' },
 };
 
 export const revalidate = 60;
@@ -42,7 +42,10 @@ export default async function AutomobileGuidesPage() {
           ))}
         </div>
       ) : (
-        <EmptyState title="No guides yet" message="Automobile guides will appear here once published." />
+        <EmptyState
+          title="No guides yet"
+          message="Automobile guides will appear here once published."
+        />
       )}
 
       <RelatedCalculators links={AUTOMOBILE_CALCULATOR_LINKS} />

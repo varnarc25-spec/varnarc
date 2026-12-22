@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 
 export const metadata: Metadata = {
   title: 'Editorial Policy',
   description:
     'How Varnarc creates, reviews, and maintains accurate and trustworthy content across finance, home, automobile, and solar categories.',
-  alternates: { canonical: '/editorial-policy' },
+  alternates: { canonical: '/web/editorial-policy' },
 };
 
 export default function EditorialPolicyPage() {

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { DIRECTORY_DISCLAIMER } from '@/lib/directory-hub';
 
 export function DirectoryTrustSection() {

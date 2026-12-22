@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import type { FinanceLoan } from '@/services/finance';
 import { CmsMediaImage } from '@/components/cms/cms-media-image';
 import { LoanSponsoredDisclosure } from '@/components/loans/loan-disclaimer';

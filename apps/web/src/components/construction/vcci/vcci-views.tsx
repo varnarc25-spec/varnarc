@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useMemo, useState } from 'react';
 import { SimpleLineChart } from '@/components/construction/lazy-charts';
 import type { VcciHubPayload, VcciSnapshot } from '@/lib/construction/vcci/api';

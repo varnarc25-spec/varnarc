@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import {
   LOAN_HUB_CATEGORY_FALLBACK,
   LOAN_HUB_CATEGORY_SLUGS,

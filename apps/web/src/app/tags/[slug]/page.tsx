@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { ContentLayout } from '@/components/layout/content-layout';
 import { EmptyState } from '@/components/shared/empty-state';
 import { ArticleCard } from '@/components/business/article-card';
@@ -15,10 +15,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { data } = await fetchTagBySlug(slug);
     return {
       title: `Tag: ${data.name}`,
-      alternates: { canonical: `/tags/${slug}` },
+      alternates: { canonical: `/web/tags/${slug}` },
     };
   } catch {
-    return { title: `Tag: ${slug}`, alternates: { canonical: `/tags/${slug}` } };
+    return { title: `Tag: ${slug}`, alternates: { canonical: `/web/tags/${slug}` } };
   }
 }
 

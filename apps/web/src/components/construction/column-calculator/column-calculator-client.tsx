@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/web-link';
 import { useState } from 'react';
 import {
   calculateColumnVolume,
